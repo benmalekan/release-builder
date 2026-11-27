@@ -3,8 +3,8 @@
   "title": "Documentary Appearance Release",
   "picture": "[Working Title]",
   "producer": "[Production Company], LLC",
-  "libraryVersion": "v1.2",
-  "notesVersion": "v1.2",
+  "libraryVersion": "v1.3",
+  "notesVersion": "v1.3",
   "welcome": "",
   "brand": {
    "logo": "",
@@ -26,8 +26,12 @@
    "label": "Withdrawal deadline",
    "type": "date"
   },
+  "anon_date": {
+   "label": "Anonymity election deadline",
+   "type": "date"
+  },
   "notice_email": {
-   "label": "Email for withdrawal notices",
+   "label": "Email for participant notices",
    "hint": "producer's address",
    "type": "email"
   },
@@ -102,9 +106,9 @@
    "kind": "optional",
    "numbered": true,
    "title": "Identity Protection",
-   "label": "Appear anonymously (face blurred, voice disguised, name withheld)",
-   "text": "Notwithstanding {ref:grant}, Producer shall [[blur or otherwise obscure my face and alter my voice|disguise]] wherever I appear in the Picture and in any advertising or promotion of it, so that I am [[not reasonably identifiable|identifiable]] by an ordinary viewer, and shall not identify me by name, unless I later agree otherwise in writing. Producer may keep [[the unaltered Recordings|unaltered]] but shall not publicly exhibit them.",
-   "plain": "The film and its ads will blur your face, disguise your voice, and leave out your name, so ordinary viewers can't recognize you. You can change this later, but only in writing. The producer keeps the original footage but can't show it publicly."
+   "label": "Option to appear anonymously, claimed by a set date",
+   "text": "If I [[elect to appear anonymously by written notice|anonnotice]] [[received by Producer on or before|received]] {anon_date} (the “Anonymity Deadline”), sent by email to {notice_email}, then, notwithstanding {ref:grant}, Producer shall [[blur or otherwise obscure my face and alter my voice|disguise]] wherever I appear in the Picture and in any advertising or promotion of it, so that I am [[not reasonably identifiable|identifiable]] by an ordinary viewer, and shall not identify me by name, unless I later agree otherwise in writing. Producer may keep [[the unaltered Recordings|unaltered]] but shall not publicly exhibit them. [[Before the Anonymity Deadline|holdback]], Producer shall not publicly exhibit any Recordings in which I am identifiable. If I do not make this election by the Anonymity Deadline, Producer may [[identify me|noelect]] as otherwise permitted by this Release.",
+   "plain": "You can choose to appear anonymously, but you must say so in writing by {anon_date}, by emailing {notice_email}. If you do, the film and its ads will blur your face, disguise your voice, and leave out your name, and the producer can't publicly show the original footage. Until that date, the producer won't publicly show footage of you. If you don't ask in time, you can be shown and named."
   },
   {
    "id": "nature",
@@ -135,17 +139,27 @@
    "kind": "optional",
    "numbered": true,
    "title": "Withdrawal of Consent",
-   "text": "[[Notwithstanding|notwithstanding]] {ref:grant}, {ref:remedies}, and {ref:materials}, I may [[revoke this Release by written notice|revoke]] [[received by Producer on or before|received]] {withdrawal_date} (the “Withdrawal Deadline”), sent by email to {notice_email}. If I timely revoke this Release, Producer shall not include my Likeness, the Recordings, or the Materials in the Picture, or in any advertising or promotion of the Picture first released after Producer receives my notice, and Producer shall, at my written request, [[delete the Recordings in its possession|delete]], except as required by law. Revocation shall not require me to [[return any payment already made to me|keeppay]] under {ref:payment}, and Producer shall owe me no further payment. After the Withdrawal Deadline, this Release shall be [[irrevocable in accordance with its terms|irrevocable]].",
-   "plain": "Until {withdrawal_date}, you can change your mind. Email {notice_email} to say you're withdrawing. The producer then won't use you, your footage, or your materials in the film or in new ads, and will delete your footage if you ask. You keep any payment you've already received. After that date, you can't withdraw.",
+   "text": "[[Notwithstanding|notwithstanding]] {ref:grant}, {ref:remedies}, and {ref:materials}, I may [[revoke this Release by written notice|revoke]] [[received by Producer on or before|received]] {withdrawal_date} (the “Withdrawal Deadline”), sent by email to {notice_email}. If I timely revoke this Release, Producer shall not include my Likeness, the Recordings, or the Materials in the Picture, or in any advertising or promotion of the Picture first released after Producer receives my notice, and Producer shall, at my written request, [[delete the Recordings in its possession|delete]], except as required by law. Revocation shall not require me to [[return any payment already made to me|keeppay]] under this Release, and Producer shall owe me no further payment. After the Withdrawal Deadline, this Release shall be [[irrevocable in accordance with its terms|irrevocable]].",
+   "plain": "Until {withdrawal_date}, you can change your mind. Email {notice_email} to say you're withdrawing. The producer then won't use you, your footage, or your materials in the film or in new ads, and will delete your footage if you ask. You don't have to pay back anything you've already received. After that date, you can't withdraw.",
    "label": "Right to withdraw consent by a set date"
   },
   {
    "id": "payment",
-   "kind": "standard",
+   "kind": "optional",
    "numbered": true,
    "title": "Payment",
    "text": "[[In full consideration|fullconsideration]] of the rights granted in this Release, Producer shall pay me the sum of {fee}. No further payment shall be owed to me for any use of the rights granted in this Release.",
-   "plain": "This is the only payment you get, however the film is used and however much it earns."
+   "plain": "This is the only payment you get, however the film is used and however much it earns.",
+   "label": "Pay a fee"
+  },
+  {
+   "id": "nopayment",
+   "kind": "alt",
+   "instead": "payment",
+   "numbered": true,
+   "title": "No Payment",
+   "text": "I understand that I [[will not be paid|nopay]] for my participation in the Picture or for the rights granted in this Release, and that [[no payment shall be owed to me|noowed]] for any use of those rights.",
+   "plain": "You aren't paid for appearing in the film, and you won't be owed anything later, however the film is used and however much it earns."
   },
   {
    "id": "travel",
@@ -240,7 +254,10 @@
   }
  ],
  "notes": {
-  "consideration": "A contract needs an exchange. This sentence says you got something of value (the payment in {ref:payment}, or the chance to appear). It makes it hard to argue later that the deal is invalid because you got nothing.",
+  "consideration": {
+   "_": "A contract needs an exchange. This sentence says you got something of value (the payment in {ref:payment}, or the chance to appear). It makes it hard to argue later that the deal is invalid because you got nothing.",
+   "nopayment": "A contract needs an exchange. Here, what you get is the chance to appear in the film; you aren't paid (see {ref:nopayment}). This sentence makes it hard to argue later that the deal is invalid because you got nothing."
+  },
   "successors": "The rights don't stay with this company. Anyone it sells, licenses, or transfers them to, such as a distributor or streaming service, gets the same rights.",
   "likeness": "A defined term. Wherever “Likeness” appears later, it means all of this together: your name, image, voice, life details, and statements.",
   "derivative": "New works built from this film, such as a re-cut, a series, a podcast, or a scripted dramatization based on it.",
@@ -306,7 +323,12 @@
   "preapproved": "Get a yes in writing, such as an email, before you book or spend, or the producer may not have to pay you back.",
   "professional": "A licensed therapist, counselor, psychologist, or similar professional. You choose who.",
   "supportperson": "Someone with training in emotional support will be available when you first see the finished film, which can be an intense experience.",
-  "mhprivacy": "The producer pays the bills and learns that sessions happened, but not what you talk about."
+  "mhprivacy": "The producer pays the bills and learns that sessions happened, but not what you talk about.",
+  "nopay": "You're appearing without a fee. If anyone promised you money, a share of profits, or anything else of value, it must be written into this release, or you may not be able to enforce it.",
+  "noowed": "Even if the film becomes a hit, you aren't owed a share of what it earns.",
+  "anonnotice": "Anonymity isn't automatic. To get it, email the address listed before the deadline and say you want to appear anonymously. Keep a copy of your email.",
+  "holdback": "Until the deadline passes, the producer can't release footage that shows who you are, so an early trailer or clip can't undercut your choice.",
+  "noelect": "If you don't send a notice in time, the rest of the release applies and you can be shown and named like any other participant."
  },
  "summary": [
   {
@@ -346,7 +368,7 @@
   },
   {
    "h": "Your identity",
-   "b": "Your face is blurred, your voice disguised, and your name left out of the film and its promotion.",
+   "b": "You can have your face blurred, your voice disguised, and your name left out by writing to {notice_email} by {anon_date}. If you don't, you can be shown and named.",
    "s": "{num:anonymity}",
    "when": "anonymity"
   },
@@ -358,7 +380,14 @@
   {
    "h": "What you're paid",
    "b": "A one-time fee of {fee}. Nothing more, however much the film earns.",
-   "s": "{num:payment}"
+   "s": "{num:payment}",
+   "when": "payment"
+  },
+  {
+   "h": "What you're paid",
+   "b": "Nothing. You aren't paid for appearing, and nothing is owed to you later, however the film is used.",
+   "s": "{num:nopayment}",
+   "when": "nopayment"
   },
   {
    "h": "Expenses",
@@ -398,6 +427,10 @@
   {
    "t": "A way to step back or withdraw before a set date",
    "unless": "withdrawal"
+  },
+  {
+   "t": "A fee for taking part",
+   "unless": "payment"
   }
  ],
  "participant": {
@@ -407,7 +440,7 @@
   "values": {}
  },
  "baseline": {
-  "version": "v1.2",
+  "version": "v1.3",
   "texts": {
    "preamble": "For [[good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged|consideration]], the undersigned (“I” or “Participant”) hereby grants to [Production Company], LLC, and its [[licensees, successors, and assigns|successors]] (collectively, “Producer”), the rights set forth below in connection with the documentary motion picture currently entitled “[Working Title]” (the “Picture”).",
    "grant": "Producer may photograph, film, and record me, my voice, and my actions, and may use my name, image, voice, biographical information, and statements (collectively, my [[“Likeness”|likeness]]), and any recordings of me (the “Recordings”), in and in connection with the Picture and any versions, excerpts, sequels, series, and [[derivative works|derivative]] thereof, and in the [[advertising, publicity, and promotion|promo]] of any of the foregoing, in [[any and all media now known or hereafter devised|media]], [[throughout the universe|universe]], [[in perpetuity|perpetuity]].",
@@ -415,12 +448,13 @@
    "editing": "Producer may [[edit, modify, add to, and/or delete|edit]] material; [[juxtapose any part of the Picture with any other material|juxtapose]]; [[change the sequence of events or of any questions posed and/or answers given|sequence]]; [[fictionalize persons or events|fictionalize]], including through dramatizations and reenactments; and make any other changes Producer deems appropriate. Producer has [[no obligation to use|noobligation]] the Recordings or my Likeness in the Picture or otherwise.",
    "review": "Before [[picture lock|picturelock]], Producer shall show me a cut of the Picture that includes my appearance and allow me no fewer than {review_days} days to provide written comments. Producer shall [[consider my comments in good faith|goodfaith]] and shall correct any [[factual inaccuracy concerning me|factual]] that I identify and that Producer is able to verify. [[All other editorial decisions remain with Producer|editorial]].",
    "ai": "Notwithstanding {ref:editing}, Producer shall not create or use a [[digital replica|replica]] of my voice or likeness (a computer-generated simulation that an ordinary viewer could not readily distinguish from my real voice or likeness), or [[digitally alter my image or voice so that I appear to say or do anything I did not actually say or do|alter]], without my [[separate written consent|aiconsent]], which shall include a reasonably specific description of the intended use and shall apply only to the Picture. Producer shall not use the Recordings or my Likeness to [[train or fine-tune any artificial intelligence model|training]] without my separate written consent. Consent is not required for [[customary post-production changes|postprod]], including editing, color correction, audio cleanup, and adjustments to timing, pitch, clarity, or continuity; changes required for broadcast standards, ratings, or the licensing of the Picture in a particular market; subtitles, dubbing, and [[the adjustment of lip or facial movement to match a foreign-language version|lipsync]]; or accessibility features such as audio description.",
-   "anonymity": "Notwithstanding {ref:grant}, Producer shall [[blur or otherwise obscure my face and alter my voice|disguise]] wherever I appear in the Picture and in any advertising or promotion of it, so that I am [[not reasonably identifiable|identifiable]] by an ordinary viewer, and shall not identify me by name, unless I later agree otherwise in writing. Producer may keep [[the unaltered Recordings|unaltered]] but shall not publicly exhibit them.",
+   "anonymity": "If I [[elect to appear anonymously by written notice|anonnotice]] [[received by Producer on or before|received]] {anon_date} (the “Anonymity Deadline”), sent by email to {notice_email}, then, notwithstanding {ref:grant}, Producer shall [[blur or otherwise obscure my face and alter my voice|disguise]] wherever I appear in the Picture and in any advertising or promotion of it, so that I am [[not reasonably identifiable|identifiable]] by an ordinary viewer, and shall not identify me by name, unless I later agree otherwise in writing. Producer may keep [[the unaltered Recordings|unaltered]] but shall not publicly exhibit them. [[Before the Anonymity Deadline|holdback]], Producer shall not publicly exhibit any Recordings in which I am identifiable. If I do not make this election by the Anonymity Deadline, Producer may [[identify me|noelect]] as otherwise permitted by this Release.",
    "nature": "I understand that the Picture may be documentary, journalistic, satirical, or entertainment in nature, and that it may portray me in a manner I do not like or agree with. I am [[not relying on any promise or statement|noreliance]] by Producer or its representatives regarding the content, nature, tone, or subject matter of the Picture, or how I will be portrayed, except as expressly set forth in this Release.",
    "release": "I hereby [[release, discharge, and agree not to sue|release]] Producer and its distributors, licensees, and assigns, and their respective officers, employees, and agents (the “Released Parties”), from any and all claims, demands, and liabilities, [[whether known or unknown|unknown]], arising out of or in connection with the exercise of the rights granted in this Release, including, without limitation, claims for [[defamation|defamation]], [[invasion of privacy, false light, or violation of the right of publicity|privacy]], [[intentional or negligent infliction of emotional distress|iied]], breach of contract, and [[fraud|fraud]].",
    "remedies": "In the event of any breach of this Release by Producer, my [[sole remedy shall be an action at law for money damages|moneyonly]], if any. In no event shall I be entitled to [[enjoin, restrain, or otherwise interfere with|enjoin]] the production, distribution, exhibition, advertising, or other exploitation of the Picture.",
-   "withdrawal": "[[Notwithstanding|notwithstanding]] {ref:grant}, {ref:remedies}, and {ref:materials}, I may [[revoke this Release by written notice|revoke]] [[received by Producer on or before|received]] {withdrawal_date} (the “Withdrawal Deadline”), sent by email to {notice_email}. If I timely revoke this Release, Producer shall not include my Likeness, the Recordings, or the Materials in the Picture, or in any advertising or promotion of the Picture first released after Producer receives my notice, and Producer shall, at my written request, [[delete the Recordings in its possession|delete]], except as required by law. Revocation shall not require me to [[return any payment already made to me|keeppay]] under {ref:payment}, and Producer shall owe me no further payment. After the Withdrawal Deadline, this Release shall be [[irrevocable in accordance with its terms|irrevocable]].",
+   "withdrawal": "[[Notwithstanding|notwithstanding]] {ref:grant}, {ref:remedies}, and {ref:materials}, I may [[revoke this Release by written notice|revoke]] [[received by Producer on or before|received]] {withdrawal_date} (the “Withdrawal Deadline”), sent by email to {notice_email}. If I timely revoke this Release, Producer shall not include my Likeness, the Recordings, or the Materials in the Picture, or in any advertising or promotion of the Picture first released after Producer receives my notice, and Producer shall, at my written request, [[delete the Recordings in its possession|delete]], except as required by law. Revocation shall not require me to [[return any payment already made to me|keeppay]] under this Release, and Producer shall owe me no further payment. After the Withdrawal Deadline, this Release shall be [[irrevocable in accordance with its terms|irrevocable]].",
    "payment": "[[In full consideration|fullconsideration]] of the rights granted in this Release, Producer shall pay me the sum of {fee}. No further payment shall be owed to me for any use of the rights granted in this Release.",
+   "nopayment": "I understand that I [[will not be paid|nopay]] for my participation in the Picture or for the rights granted in this Release, and that [[no payment shall be owed to me|noowed]] for any use of those rights.",
    "travel": "Producer shall reimburse my [[reasonable out-of-pocket expenses|expenses]] for travel, lodging, and meals that I incur at Producer's request to take part in filming, screenings, festivals, or other promotion of the Picture, provided they are [[approved in advance|preapproved]] by Producer in writing and I submit receipts within thirty (30) days after incurring them.",
    "wellbeing": "Producer shall pay for up to {mh_sessions} sessions with a [[licensed mental-health professional|professional]] of my choosing during production and for {mh_months} months after the initial public release of the Picture, and shall make a [[support person available|supportperson]] to me at my first viewing of the Picture. Producer shall receive no information about these sessions other than [[confirmation of attendance and invoices|mhprivacy]].",
    "materials": "If I provide Producer with any photographs, home videos, documents, artwork, or other materials (the “Materials”), I grant Producer a [[non-exclusive, irrevocable license|license]] to use the Materials on the same terms as the Recordings, and I [[represent that I own or control|ownmaterials]] all rights in the Materials.",

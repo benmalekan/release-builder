@@ -16,7 +16,7 @@ const P=()=>RO?null:S.participant;
 function fmtDate(v){ if(!/^\d{4}-\d{2}-\d{2}$/.test(v||'')) return v; const [y,m,d]=v.split('-').map(Number);
   return new Date(y,m-1,d).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}); }
 function included(c,p){ if(c.kind==='standard') return true; if(!p) return true;
-  if(c.kind==='optional') return !!p.include?.[c.id]; if(c.kind==='minor') return !!p.minor; return false; }
+  if(c.kind==='optional') return !!p.include?.[c.id]; if(c.kind==='minor') return !!p.minor; if(c.kind==='alt') return !p.include?.[c.instead]; return false; }
 function pick(v,inc){ if(v&&typeof v==='object'){ for(const k of Object.keys(v)) if(k!=='_'&&inc.has(k)) return v[k]; return v._??''; } return v??''; }
 function assemble(p){
   const lib=!p, inc=new Set(), nums={}, errors=[], needed=new Set(), custom=[];
@@ -78,8 +78,10 @@ const DEFAULT_WELCOME='Thank you for considering taking part in {picture}. Befor
 const OLD_WELCOMES=['Thank you for considering taking part in {picture}. Before you sign anything, we want you to understand exactly what you would be agreeing to, and why these terms are there.\n\nA documentary can\u2019t be insured or distributed without signed releases from the people who appear in it. Insurers require these releases before they will cover a film, and distributors require them before they will release it. A major streamer will not license a film if a participant could withdraw after the deal is signed. These standard terms are necessary for the film to get wide distribution.\n\nThis copy walks through each term in plain English, so you know exactly what it means before you decide. The key terms are likely not negotiable for the reasons above, but I\u2019m happy to talk through any of it with you.','Thank you for considering taking part in {picture}. Before you sign anything, we want you to understand exactly what you would be agreeing to. This copy walks through the release in plain English. Read it at your own pace, and ask us about anything that is unclear.'];
 function welcomeParas(p){ const m=S.meta; let t=(m.welcome||DEFAULT_WELCOME).replace(/\{picture\}/g,'\u201C'+(m.picture||'the film')+'\u201D');
   const d=p?.include?.withdrawal&&p?.values?.withdrawal_date?fmtDate(p.values.withdrawal_date):'';
-  if(d){ const extra=`Your release does let you withdraw until ${d}; after that date, it can\u2019t be undone.`;
-    const re=/(A major streamer will not license[^.]*\.)/; t=re.test(t)?t.replace(re,'$1 '+extra):t+'\n\n'+extra; }
+  const ad=p?.include?.anonymity&&p?.values?.anon_date?fmtDate(p.values.anon_date):'';
+  const extra=[d?`Your release does let you withdraw until ${d}; after that date, it can\u2019t be undone.`:'',
+    ad?`You can also choose to appear anonymously, with your face blurred and your voice disguised, if you tell us in writing by ${ad}.`:''].filter(Boolean).join(' ');
+  if(extra){ const re=/(A major streamer will not license[^.]*\.)/; t=re.test(t)?t.replace(re,'$1 '+extra):t+'\n\n'+extra; }
   return t.split(/\n\s*\n/).map(x=>x.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean); }
 function coverHTML(name,ret){ const m=S.meta, paras=RO?(S.welcomeParas||[]):welcomeParas(P());
   const contact=m.contactName||m.contactEmail?`<p class="cover-line">Questions? Contact ${esc(m.contactName||'us')}${m.contactEmail?' at <span class="nowrap">'+esc(m.contactEmail)+'</span>':''}.</p>`:'';
@@ -105,7 +107,7 @@ function buildHTML(){
      <span class="sec">&sect;&nbsp;${esc(s.s)}</span>${ed?` <button type="button" class="mini danger" data-act="delcard" data-i="${s.i}">Remove</button>`:''}</dd></div>`).join('');
   const miss=V.missing.map(x=>`<li data-i="${x.i}"><span data-f="m"${ce(ed)}>${esc(ed?S.missing[x.i].t:x.t)}</span>${ed?` <button type="button" class="mini danger" data-act="delmiss" data-i="${x.i}">Remove</button>`:''}</li>`).join('');
   const clauses=V.clauses.map(c=>{ const src=RO?c:S.clauses.find(x=>x.id===c.id);
-    const badge=RO?'':(c.kind==='optional'?`<span class="flag">optional</span>`:c.kind==='minor'?`<span class="flag">minors only</span>`:'');
+    const badge=RO?'':(c.kind==='optional'?`<span class="flag">optional</span>`:c.kind==='minor'?`<span class="flag">minors only</span>`:c.kind==='alt'?`<span class="flag">if no ${esc(S.clauses.find(x=>x.id===c.instead)?.title||c.instead)}</span>`:'');
     const body=canEditText?`<span class="ltext" data-f="text"${ce(true)}>${renderEditable(src.text)}</span>`:`<span class="ltext">${renderText(c.text)}</span>`;
     const tools=canEditText?`<div class="etools"><button type="button" class="mini" data-act="addnote" data-id="${c.id}">Add note to selected words</button><button type="button" class="mini" data-act="addclause" data-id="${c.id}">Add clause below</button><button type="button" class="mini danger" data-act="delclause" data-id="${c.id}">Delete clause</button></div>`:'';
     return `<div class="clause${c.n?'':' unnum'}" data-id="${c.id}"><span class="num" aria-hidden="${c.n?'false':'true'}">${c.n?'&sect;&nbsp;'+esc(c.n):''}</span><div class="legal"><span class="ct"${canEditText?` data-f="title"${ce(true)}`:''}>${esc(c.title)}</span><span class="ct">.</span>${badge} ${body}${tools}</div>
@@ -117,8 +119,8 @@ function buildHTML(){
     <p class="lede">${esc(m.title)} for “${esc(m.picture)}”, produced by ${esc(m.producer)}. The contract wording is exactly what you will sign. The notes beside it explain what it means. Hover over, tap, or tab to an underlined phrase to read its note.</p>
     <nav class="tabs" aria-label="Views"><a href="#summary" data-v="summary">Key terms</a><a href="#read" data-v="read">The release with notes</a><a href="#compare" data-v="compare">Side by side</a></nav>
     <section id="v-summary"><dl class="terms">${terms}</dl>${ed?'<p><button type="button" class="mini" data-act="addcard">Add key term</button></p>':''}
-      <h2>Not covered by this release</h2><p class="hint">These are common requests. If any of them matter to you, ask for them to be added in writing before you sign.</p>
-      <ul class="missing">${miss}</ul>${ed?'<p><button type="button" class="mini" data-act="addmiss">Add item</button></p>':''}</section>
+      ${V.missing.length||ed?`<h2>Not covered by this release</h2><p class="hint">These are common requests. If any of them matter to you, ask for them to be added in writing before you sign.</p>
+      <ul class="missing">${miss}</ul>`:''}${ed?'<p><button type="button" class="mini" data-act="addmiss">Add item</button></p>':''}</section>
     <section id="v-doc">${editing?`<p class="hint">${canEditText?'Edit the contract wording directly. Grey chips are blanks and section references; they fill in automatically. To add a note, select words and choose “Add note to selected words.”':'Contract wording is locked. You can edit notes (click an underlined phrase), the plain-English text, and the key terms. To change contract wording, use “Unlock contract text” under Release details.'}</p>`:''}
       <div class="doc" id="doc"><div class="head"><h3>${esc(m.title)}</h3><p>${esc(m.producer)} &middot; “${esc(m.picture)}”</p></div>${clauses}</div></section>
     <footer class="sheet-foot">${RO?`Prepared for ${esc(S.prepared)} &middot; Release ${esc(m.libraryVersion)} &middot; Notes ${esc(m.notesVersion)} &middot; Issued ${esc(S.exported)}<br>`:''}Draft for review; not legal advice. These notes explain the release but are not part of it. Only the contract wording is binding (see the Explanatory Notes clause).</footer>
@@ -298,8 +300,8 @@ function annotatedDD(p,V){ const LF=pdfLegal(), m=S.meta, ACC='#0e5a55', MUT='#5
     {table:{widths:['*'],body:[[{text:[{text:'Not part of the agreement. ',bold:true,color:ACC},'The contract text in the left column is the same as the release you are asked to sign. The right column explains it. Only the contract text is binding (see the Explanatory Notes clause).'],fillColor:'#eef3f1',margin:[8,6,8,6]}]]},layout:'noBorders',margin:[0,0,0,12]},
     {text:'Key terms at a glance',style:'h'},
     {table:{widths:[110,'*',50],body:V.summary.map(s=>[{text:s.h,bold:true},s.b,{text:'\u00A7 '+s.s,alignment:'right',color:MUT,fontSize:8}])},layout:{hLineWidth:()=>.5,vLineWidth:()=>0,hLineColor:()=>'#d3dcd9',paddingTop:()=>4,paddingBottom:()=>4}},
-    {text:'Not covered by this release',style:'h'},{text:'These are common requests. If any matter to you, ask for them to be added in writing before you sign.',margin:[0,0,0,4]},
-    {ul:V.missing.map(x=>x.t)},{text:'The release, clause by clause',style:'h',pageBreak:'before'}];
+    ...(V.missing.length?[{text:'Not covered by this release',style:'h'},{text:'These are common requests. If any matter to you, ask for them to be added in writing before you sign.',margin:[0,0,0,4]},
+    {ul:V.missing.map(x=>x.t)}]:[]),{text:'The release, clause by clause',style:'h',pageBreak:'before'}];
   let fn=0; const body=[[{text:'CONTRACT TEXT',style:'colh'},{text:'IN PLAIN ENGLISH',style:'colh'}]];
   V.clauses.forEach(c=>{ const notes=[]; const lines=c.text.split('\n').map((ln,li)=>{ const segs=[]; let last=0;
       ln.replace(TERM,(mm,ph,k,i)=>{ if(i>last) segs.push(ln.slice(last,i)); fn++; notes.push({n:fn,ph,t:V.notes[k]||''}); segs.push({text:ph,background:'#f3e7be'},{text:String(fn),sup:true,color:ACC,fontSize:8.5}); last=i+mm.length; return mm; });
@@ -364,7 +366,7 @@ function wordBlob(kind,p,V){
     new TableCell({width:{size:c3[0],type:WidthType.DXA},borders:top,margins:{top:80,bottom:80,right:120},children:[new Paragraph({children:[new TextRun({text:s.h,bold:true})]})]}),
     new TableCell({width:{size:c3[1],type:WidthType.DXA},borders:top,margins:{top:80,bottom:80,right:120},children:[new Paragraph({children:[new TextRun(s.b)]})]}),
     new TableCell({width:{size:c3[2],type:WidthType.DXA},borders:top,margins:{top:80,bottom:80},children:[new Paragraph({alignment:AlignmentType.RIGHT,children:[new TextRun({text:'§ '+s.s,color:MUTED,size:17})]})]})]}))}));
-  kids.push(new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun('Not covered by this release')]}),
+  if(V.missing.length) kids.push(new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun('Not covered by this release')]}),
     new Paragraph({spacing:{after:80},children:[new TextRun('These are common requests. If any of them matter to you, ask for them to be added in writing before you sign.')]}));
   V.missing.forEach(x=>kids.push(new Paragraph({numbering:{reference:'bul',level:0},spacing:{after:40},children:[new TextRun(x.t)]})));
   kids.push(new Paragraph({children:[new PageBreak()]}),new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun('The release, clause by clause')]}));
@@ -420,7 +422,8 @@ async function exportTo(kind,i){ if(editing||dirty){ showExport({}); return; } c
   }catch(e){ if(e&&e.name==='AbortError') return; showExport({msg:'Something went wrong while saving ('+(e&&e.message||e)+'). Try downloading the files one at a time.'}); } }
 
 function upgradeFrom(d){ const N=clone(S), base=d.baseline?.texts||{}, kept=[];
-  N.participant=d.participant; ['title','picture','producer','contactName','contactEmail','brand'].forEach(k=>{ if(d.meta?.[k]!=null) N.meta[k]=d.meta[k]; });
+  N.participant=clone(d.participant||{}); N.participant.include={...(N.participant.include||{})};
+  const oldPay=(d.clauses||[]).find(c=>c.id==='payment'); if(oldPay&&oldPay.kind!=='optional') N.participant.include.payment=true; ['title','picture','producer','contactName','contactEmail','brand'].forEach(k=>{ if(d.meta?.[k]!=null) N.meta[k]=d.meta[k]; });
   const w=(d.meta?.welcome||'').trim(); N.meta.welcome=(!w||OLD_WELCOMES.includes(w)||w===DEFAULT_WELCOME)?'':w;
   const dIds=new Set(d.clauses.map(c=>c.id));
   N.clauses=N.clauses.filter(c=>!(base[c.id]!=null&&!dIds.has(c.id)));   // clauses the old file deliberately deleted
