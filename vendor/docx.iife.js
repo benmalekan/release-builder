@@ -15695,7 +15695,7 @@ var __async = (__this, __arguments, generator) => {
       __publicField(this, "relationships");
       __publicField(this, "fontOptionsWithKey", []);
       this.options = options;
-      this.fontOptionsWithKey = options.map((o) => __spreadProps(__spreadValues({}, o), { fontKey: uniqueUuid() }));
+      this.fontOptionsWithKey = options.map((o) => __spreadProps(__spreadValues({}, o), { fontKey: uniqueUuid().toUpperCase() }));
       this.fontTable = createFontTable(this.fontOptionsWithKey);
       this.relationships = new Relationships();
       for (let i = 0; i < options.length; i++) {

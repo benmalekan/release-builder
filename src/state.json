@@ -3,9 +3,18 @@
   "title": "Documentary Appearance Release",
   "picture": "[Working Title]",
   "producer": "[Production Company], LLC",
-  "libraryVersion": "v1.1",
-  "notesVersion": "v1.1",
-  "welcome": ""
+  "libraryVersion": "v1.2",
+  "notesVersion": "v1.2",
+  "welcome": "",
+  "brand": {
+   "logo": "",
+   "logoW": 0,
+   "logoH": 0,
+   "font": "garamond",
+   "fontName": "",
+   "fontData": "",
+   "fontBold": ""
+  }
  },
  "fields": {
   "fee": {
@@ -21,6 +30,21 @@
    "label": "Email for withdrawal notices",
    "hint": "producer's address",
    "type": "email"
+  },
+  "review_days": {
+   "label": "Days to review a cut",
+   "hint": "e.g. 10",
+   "type": "text"
+  },
+  "mh_sessions": {
+   "label": "Number of counseling sessions",
+   "hint": "e.g. 6",
+   "type": "text"
+  },
+  "mh_months": {
+   "label": "Months of support after release",
+   "hint": "e.g. 6",
+   "type": "text"
   }
  },
  "clauses": [
@@ -57,12 +81,30 @@
    "plain": "The producer has full control of the edit. They can cut, combine, and reorder what you say and do, including pairing an answer with a different question. They can add dramatized or reenacted scenes. They can also leave you out of the film entirely."
   },
   {
+   "id": "review",
+   "kind": "optional",
+   "numbered": true,
+   "title": "Review of Cuts",
+   "label": "Right to view a cut and give feedback",
+   "text": "Before [[picture lock|picturelock]], Producer shall show me a cut of the Picture that includes my appearance and allow me no fewer than {review_days} days to provide written comments. Producer shall [[consider my comments in good faith|goodfaith]] and shall correct any [[factual inaccuracy concerning me|factual]] that I identify and that Producer is able to verify. [[All other editorial decisions remain with Producer|editorial]].",
+   "plain": "You get to see a cut of the film with your part in it before it's finished, and you have {review_days} days to send comments. The producer must seriously consider them and fix factual errors about you that it can confirm, but the producer makes the final decisions."
+  },
+  {
    "id": "ai",
    "kind": "standard",
    "numbered": true,
    "title": "Synthetic Media",
    "text": "Notwithstanding {ref:editing}, Producer shall not create or use a [[digital replica|replica]] of my voice or likeness (a computer-generated simulation that an ordinary viewer could not readily distinguish from my real voice or likeness), or [[digitally alter my image or voice so that I appear to say or do anything I did not actually say or do|alter]], without my [[separate written consent|aiconsent]], which shall include a reasonably specific description of the intended use and shall apply only to the Picture. Producer shall not use the Recordings or my Likeness to [[train or fine-tune any artificial intelligence model|training]] without my separate written consent. Consent is not required for [[customary post-production changes|postprod]], including editing, color correction, audio cleanup, and adjustments to timing, pitch, clarity, or continuity; changes required for broadcast standards, ratings, or the licensing of the Picture in a particular market; subtitles, dubbing, and [[the adjustment of lip or facial movement to match a foreign-language version|lipsync]]; or accessibility features such as audio description.",
    "plain": "The producer can't use AI to create a fake version of your voice or face, make it look like you said or did something you didn't, or train an AI system on your footage, unless you separately agree in writing to a specific use in this film. Normal editing and cleanup, subtitles, dubbing, and accessibility features don't need your consent."
+  },
+  {
+   "id": "anonymity",
+   "kind": "optional",
+   "numbered": true,
+   "title": "Identity Protection",
+   "label": "Appear anonymously (face blurred, voice disguised, name withheld)",
+   "text": "Notwithstanding {ref:grant}, Producer shall [[blur or otherwise obscure my face and alter my voice|disguise]] wherever I appear in the Picture and in any advertising or promotion of it, so that I am [[not reasonably identifiable|identifiable]] by an ordinary viewer, and shall not identify me by name, unless I later agree otherwise in writing. Producer may keep [[the unaltered Recordings|unaltered]] but shall not publicly exhibit them.",
+   "plain": "The film and its ads will blur your face, disguise your voice, and leave out your name, so ordinary viewers can't recognize you. You can change this later, but only in writing. The producer keeps the original footage but can't show it publicly."
   },
   {
    "id": "nature",
@@ -104,6 +146,24 @@
    "title": "Payment",
    "text": "[[In full consideration|fullconsideration]] of the rights granted in this Release, Producer shall pay me the sum of {fee}. No further payment shall be owed to me for any use of the rights granted in this Release.",
    "plain": "This is the only payment you get, however the film is used and however much it earns."
+  },
+  {
+   "id": "travel",
+   "kind": "optional",
+   "numbered": true,
+   "title": "Expenses",
+   "label": "Reimburse travel and related expenses",
+   "text": "Producer shall reimburse my [[reasonable out-of-pocket expenses|expenses]] for travel, lodging, and meals that I incur at Producer's request to take part in filming, screenings, festivals, or other promotion of the Picture, provided they are [[approved in advance|preapproved]] by Producer in writing and I submit receipts within thirty (30) days after incurring them.",
+   "plain": "If the producer asks you to travel for filming, screenings, festivals, or promotion, it pays you back for reasonable travel, hotel, and meal costs. Get approval in writing before you spend, and send receipts within 30 days."
+  },
+  {
+   "id": "wellbeing",
+   "kind": "optional",
+   "numbered": true,
+   "title": "Wellbeing Support",
+   "label": "Pay for mental-health support",
+   "text": "Producer shall pay for up to {mh_sessions} sessions with a [[licensed mental-health professional|professional]] of my choosing during production and for {mh_months} months after the initial public release of the Picture, and shall make a [[support person available|supportperson]] to me at my first viewing of the Picture. Producer shall receive no information about these sessions other than [[confirmation of attendance and invoices|mhprivacy]].",
+   "plain": "The production pays for up to {mh_sessions} sessions with a licensed counselor or therapist you choose, during filming and for {mh_months} months after the film comes out. Someone will be there to support you when you first watch the film. The producer won't learn what you discuss."
   },
   {
    "id": "materials",
@@ -234,7 +294,19 @@
   "received": "The producer must receive your notice by the deadline. Sending it at the last minute risks missing it, so don't wait until the final day.",
   "delete": "If you ask in writing, the producer must delete the footage of you that it holds, unless a law requires it to keep some of it.",
   "keeppay": "Withdrawing doesn't mean paying anything back. You keep what you've already been paid, but you won't get any more.",
-  "irrevocable": "After the deadline, the rest of the release applies in full and you can no longer withdraw."
+  "irrevocable": "After the deadline, the rest of the release applies in full and you can no longer withdraw.",
+  "picturelock": "The point when the edit is final and no more changes are made. You see the cut before then, while changes are still possible.",
+  "goodfaith": "The producer has to actually weigh your comments, not just receive them, but it doesn't have to follow them.",
+  "factual": "If the film gets a fact about you wrong and you point it out, the producer must fix it if it can confirm you're right. This covers facts, not how you're portrayed.",
+  "editorial": "Except for verified factual errors, the producer still decides what goes in the film. This is feedback, not approval.",
+  "disguise": "Your face is blurred or hidden and your voice is changed everywhere the film or its promotion shows you.",
+  "identifiable": "The test is whether an ordinary viewer could recognize you. People who know you well might still recognize you from other details, such as where you live or what you say, so think about that before filming.",
+  "unaltered": "The producer keeps the original footage, for example for legal or archive reasons, but can't show it publicly while this clause applies.",
+  "expenses": "Actual costs you pay yourself, such as transport, a hotel, or meals, at a reasonable level. Luxury costs may not be covered.",
+  "preapproved": "Get a yes in writing, such as an email, before you book or spend, or the producer may not have to pay you back.",
+  "professional": "A licensed therapist, counselor, psychologist, or similar professional. You choose who.",
+  "supportperson": "Someone with training in emotional support will be available when you first see the finished film, which can be an intense experience.",
+  "mhprivacy": "The producer pays the bills and learns that sessions happened, but not what you talk about."
  },
  "summary": [
   {
@@ -267,6 +339,18 @@
    "s": "{num:ai}"
   },
   {
+   "h": "Seeing the film first",
+   "b": "You'll see a cut before it's final, with {review_days} days to comment. The producer must fix verified factual errors about you, but makes the final decisions.",
+   "s": "{num:review}",
+   "when": "review"
+  },
+  {
+   "h": "Your identity",
+   "b": "Your face is blurred, your voice disguised, and your name left out of the film and its promotion.",
+   "s": "{num:anonymity}",
+   "when": "anonymity"
+  },
+  {
    "h": "What you give up",
    "b": "Most lawsuits about the film, including defamation, privacy, emotional distress, and fraud claims, and any right to stop the film's release.",
    "s": "{num:release}–{num:remedies}"
@@ -277,6 +361,18 @@
    "s": "{num:payment}"
   },
   {
+   "h": "Expenses",
+   "b": "Reasonable travel, lodging, and meal costs for filming and promotion are reimbursed if approved in writing first.",
+   "s": "{num:travel}",
+   "when": "travel"
+  },
+  {
+   "h": "Support",
+   "b": "The production pays for up to {mh_sessions} counseling sessions, through {mh_months} months after release, plus support at your first viewing.",
+   "s": "{num:wellbeing}",
+   "when": "wellbeing"
+  },
+  {
    "h": "What you keep",
    "b": "Ownership of photos and materials you lend. Nothing here stops you from telling your own story elsewhere after the film is released.",
    "s": "{num:materials}, {num:confidentiality}"
@@ -284,16 +380,20 @@
  ],
  "missing": [
   {
-   "t": "Whether you can appear anonymously, or have your face or voice disguised"
+   "t": "Whether you can appear anonymously, or have your face or voice disguised",
+   "unless": "anonymity"
   },
   {
-   "t": "Any right to review cuts, give feedback, or approve the final film or trailers"
+   "t": "Any right to review cuts, give feedback, or approve the final film or trailers",
+   "unless": "review"
   },
   {
-   "t": "Mental-health support during filming or at the premiere"
+   "t": "Mental-health support during filming or at the premiere",
+   "unless": "wellbeing"
   },
   {
-   "t": "Travel costs, lost wages, or payment for press and impact-campaign work"
+   "t": "Travel costs, lost wages, or payment for press and impact-campaign work",
+   "unless": "travel"
   },
   {
    "t": "A way to step back or withdraw before a set date",
@@ -307,18 +407,22 @@
   "values": {}
  },
  "baseline": {
-  "version": "v1.1",
+  "version": "v1.2",
   "texts": {
    "preamble": "For [[good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged|consideration]], the undersigned (“I” or “Participant”) hereby grants to [Production Company], LLC, and its [[licensees, successors, and assigns|successors]] (collectively, “Producer”), the rights set forth below in connection with the documentary motion picture currently entitled “[Working Title]” (the “Picture”).",
    "grant": "Producer may photograph, film, and record me, my voice, and my actions, and may use my name, image, voice, biographical information, and statements (collectively, my [[“Likeness”|likeness]]), and any recordings of me (the “Recordings”), in and in connection with the Picture and any versions, excerpts, sequels, series, and [[derivative works|derivative]] thereof, and in the [[advertising, publicity, and promotion|promo]] of any of the foregoing, in [[any and all media now known or hereafter devised|media]], [[throughout the universe|universe]], [[in perpetuity|perpetuity]].",
    "ownership": "I acknowledge that Producer is the [[sole and exclusive owner|owner]] of all rights, including copyright, in and to the Picture and the Recordings, and that I have no ownership interest in either.",
    "editing": "Producer may [[edit, modify, add to, and/or delete|edit]] material; [[juxtapose any part of the Picture with any other material|juxtapose]]; [[change the sequence of events or of any questions posed and/or answers given|sequence]]; [[fictionalize persons or events|fictionalize]], including through dramatizations and reenactments; and make any other changes Producer deems appropriate. Producer has [[no obligation to use|noobligation]] the Recordings or my Likeness in the Picture or otherwise.",
+   "review": "Before [[picture lock|picturelock]], Producer shall show me a cut of the Picture that includes my appearance and allow me no fewer than {review_days} days to provide written comments. Producer shall [[consider my comments in good faith|goodfaith]] and shall correct any [[factual inaccuracy concerning me|factual]] that I identify and that Producer is able to verify. [[All other editorial decisions remain with Producer|editorial]].",
    "ai": "Notwithstanding {ref:editing}, Producer shall not create or use a [[digital replica|replica]] of my voice or likeness (a computer-generated simulation that an ordinary viewer could not readily distinguish from my real voice or likeness), or [[digitally alter my image or voice so that I appear to say or do anything I did not actually say or do|alter]], without my [[separate written consent|aiconsent]], which shall include a reasonably specific description of the intended use and shall apply only to the Picture. Producer shall not use the Recordings or my Likeness to [[train or fine-tune any artificial intelligence model|training]] without my separate written consent. Consent is not required for [[customary post-production changes|postprod]], including editing, color correction, audio cleanup, and adjustments to timing, pitch, clarity, or continuity; changes required for broadcast standards, ratings, or the licensing of the Picture in a particular market; subtitles, dubbing, and [[the adjustment of lip or facial movement to match a foreign-language version|lipsync]]; or accessibility features such as audio description.",
+   "anonymity": "Notwithstanding {ref:grant}, Producer shall [[blur or otherwise obscure my face and alter my voice|disguise]] wherever I appear in the Picture and in any advertising or promotion of it, so that I am [[not reasonably identifiable|identifiable]] by an ordinary viewer, and shall not identify me by name, unless I later agree otherwise in writing. Producer may keep [[the unaltered Recordings|unaltered]] but shall not publicly exhibit them.",
    "nature": "I understand that the Picture may be documentary, journalistic, satirical, or entertainment in nature, and that it may portray me in a manner I do not like or agree with. I am [[not relying on any promise or statement|noreliance]] by Producer or its representatives regarding the content, nature, tone, or subject matter of the Picture, or how I will be portrayed, except as expressly set forth in this Release.",
    "release": "I hereby [[release, discharge, and agree not to sue|release]] Producer and its distributors, licensees, and assigns, and their respective officers, employees, and agents (the “Released Parties”), from any and all claims, demands, and liabilities, [[whether known or unknown|unknown]], arising out of or in connection with the exercise of the rights granted in this Release, including, without limitation, claims for [[defamation|defamation]], [[invasion of privacy, false light, or violation of the right of publicity|privacy]], [[intentional or negligent infliction of emotional distress|iied]], breach of contract, and [[fraud|fraud]].",
    "remedies": "In the event of any breach of this Release by Producer, my [[sole remedy shall be an action at law for money damages|moneyonly]], if any. In no event shall I be entitled to [[enjoin, restrain, or otherwise interfere with|enjoin]] the production, distribution, exhibition, advertising, or other exploitation of the Picture.",
    "withdrawal": "[[Notwithstanding|notwithstanding]] {ref:grant}, {ref:remedies}, and {ref:materials}, I may [[revoke this Release by written notice|revoke]] [[received by Producer on or before|received]] {withdrawal_date} (the “Withdrawal Deadline”), sent by email to {notice_email}. If I timely revoke this Release, Producer shall not include my Likeness, the Recordings, or the Materials in the Picture, or in any advertising or promotion of the Picture first released after Producer receives my notice, and Producer shall, at my written request, [[delete the Recordings in its possession|delete]], except as required by law. Revocation shall not require me to [[return any payment already made to me|keeppay]] under {ref:payment}, and Producer shall owe me no further payment. After the Withdrawal Deadline, this Release shall be [[irrevocable in accordance with its terms|irrevocable]].",
    "payment": "[[In full consideration|fullconsideration]] of the rights granted in this Release, Producer shall pay me the sum of {fee}. No further payment shall be owed to me for any use of the rights granted in this Release.",
+   "travel": "Producer shall reimburse my [[reasonable out-of-pocket expenses|expenses]] for travel, lodging, and meals that I incur at Producer's request to take part in filming, screenings, festivals, or other promotion of the Picture, provided they are [[approved in advance|preapproved]] by Producer in writing and I submit receipts within thirty (30) days after incurring them.",
+   "wellbeing": "Producer shall pay for up to {mh_sessions} sessions with a [[licensed mental-health professional|professional]] of my choosing during production and for {mh_months} months after the initial public release of the Picture, and shall make a [[support person available|supportperson]] to me at my first viewing of the Picture. Producer shall receive no information about these sessions other than [[confirmation of attendance and invoices|mhprivacy]].",
    "materials": "If I provide Producer with any photographs, home videos, documents, artwork, or other materials (the “Materials”), I grant Producer a [[non-exclusive, irrevocable license|license]] to use the Materials on the same terms as the Recordings, and I [[represent that I own or control|ownmaterials]] all rights in the Materials.",
    "assignment": "Producer may [[assign or license this Release|assign]], in whole or in part, to any person or entity. This Release shall be [[binding upon my heirs, executors, and personal representatives|heirs]].",
    "reps": "I [[represent and warrant|warrant]] that I am at least eighteen (18) years of age (or that my parent or legal guardian has signed below), that I am free to enter into this Release, that I am not a member of any union or guild whose agreements would govern my appearance, and that nothing I say or provide will violate the rights of any third party. I agree to [[indemnify and hold harmless|indemnify]] the Released Parties from any claims arising from a breach of these representations.",

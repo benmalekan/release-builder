@@ -9,7 +9,7 @@ const TERM=/\[\[(.+?)\|(\w+)\]\]/g;
 const TOKEN=/\{(ref|num):(\w+)\}|\{(\w+)\}/g;
 const SYS={participant_name:'Participant name',notes_version:'Notes version',library_version:'Library version'};
 const clone=o=>JSON.parse(JSON.stringify(o));
-let editing=false, dirty=false, unlocked=false, snapshot=RO?null:clone(S), saveHandle=null, exportPanel=null;
+let detOpen=false, editing=false, dirty=false, unlocked=false, snapshot=RO?null:clone(S), saveHandle=null, exportPanel=null;
 const P=()=>RO?null:S.participant;
 
 /* ---------- assembly ---------- */
@@ -35,7 +35,7 @@ function assemble(p){
   const notes={}; used.forEach(k=>notes[k]=r(pick(S.notes[k],pinc),false));
   const summary=S.summary.filter(s=>(!s.when||inc.has(s.when))&&(!s.unless||!inc.has(s.unless))||lib)
     .map(s=>({i:S.summary.indexOf(s),h:s.h,b:r(lib?s.b:pick({_:s.b,...(s.alt||{})},inc),false),s:r(s.s,false),when:s.when,alt:s.alt}));
-  const missing=S.missing.filter(m=>lib||!m.unless||!inc.has(m.unless)).map(m=>({i:S.missing.indexOf(m),t:r(m.t,false),unless:m.unless}));
+  const missing=S.missing.filter(m=>lib||!m.unless||!inc.has(m.unless)).map(m=>({i:S.missing.indexOf(m),t:r(lib?m.t:pick({_:m.t,...(m.alt||{})},inc),false),unless:m.unless}));
   const missingFields=p?[...needed].filter(f=>!vals[f]):[];
   const warnings=cls.filter(c=>c.warning&&p).map(c=>({title:c.title,w:c.warning}));
   return {clauses,notes,summary,missing,errors:[...new Set(errors)],missingFields,warnings,custom,inc};
@@ -70,12 +70,12 @@ const txt=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
 
 function viewModel(){ return RO?S.view:assemble(P()); }
 
-function render(){ hide(); root.innerHTML=buildHTML(); if(exportPanel) showExport(exportPanel); route(); }
+function render(){ hide(); applyBrand(); root.innerHTML=buildHTML(); if(exportPanel) showExport(exportPanel); route(); }
 function refreshPreview(){ const t=document.createElement('div'); t.innerHTML=buildHTML();
   ['v-summary','doc','status','cover'].forEach(id=>{ const a=document.getElementById(id), b=t.querySelector('#'+id); if(a&&b) a.innerHTML=b.innerHTML; }); route(); }
 let prevT=null; const schedulePreview=()=>{ clearTimeout(prevT); prevT=setTimeout(refreshPreview,250); };
-const DEFAULT_WELCOME='Thank you for considering taking part in {picture}. Before you sign anything, we want you to understand exactly what you would be agreeing to, and why these terms are there.\n\nA documentary can\u2019t be insured or distributed without signed releases from the people who appear in it. Insurers require these releases before they will cover a film, and distributors require them before they will release it. A major streamer will not license a film if a participant could withdraw after the deal is signed. These standard terms are necessary for the film to get wide distribution.\n\nThis copy walks through each term in plain English, so you know exactly what it means before you decide. The key terms are likely not negotiable for the reasons above, but I\u2019m happy to talk through any of it with you.';
-const OLD_WELCOMES=['Thank you for considering taking part in {picture}. Before you sign anything, we want you to understand exactly what you would be agreeing to. This copy walks through the release in plain English. Read it at your own pace, and ask us about anything that is unclear.'];
+const DEFAULT_WELCOME='Thank you for considering taking part in {picture}. Before you sign anything, we want you to understand exactly what you would be agreeing to, and why these terms are there.\n\nA documentary can\u2019t be insured or distributed without signed releases from the people who appear in it. Insurers require these releases before they will cover a film, and distributors require them before they will release it. A major streamer will not license a film if a participant could withdraw after the deal is signed. These standard terms are necessary for the film to get wide distribution.\n\nThis copy walks through each term in plain English, so you know exactly what it means before you decide. The key terms are likely not negotiable for the reasons above, but I\u2019m happy to talk through any of it with you, and you\u2019re welcome to have your own lawyer review the release.';
+const OLD_WELCOMES=['Thank you for considering taking part in {picture}. Before you sign anything, we want you to understand exactly what you would be agreeing to, and why these terms are there.\n\nA documentary can\u2019t be insured or distributed without signed releases from the people who appear in it. Insurers require these releases before they will cover a film, and distributors require them before they will release it. A major streamer will not license a film if a participant could withdraw after the deal is signed. These standard terms are necessary for the film to get wide distribution.\n\nThis copy walks through each term in plain English, so you know exactly what it means before you decide. The key terms are likely not negotiable for the reasons above, but I\u2019m happy to talk through any of it with you.','Thank you for considering taking part in {picture}. Before you sign anything, we want you to understand exactly what you would be agreeing to. This copy walks through the release in plain English. Read it at your own pace, and ask us about anything that is unclear.'];
 function welcomeParas(p){ const m=S.meta; let t=(m.welcome||DEFAULT_WELCOME).replace(/\{picture\}/g,'\u201C'+(m.picture||'the film')+'\u201D');
   const d=p?.include?.withdrawal&&p?.values?.withdrawal_date?fmtDate(p.values.withdrawal_date):'';
   if(d){ const extra=`Your release does let you withdraw until ${d}; after that date, it can\u2019t be undone.`;
@@ -83,7 +83,7 @@ function welcomeParas(p){ const m=S.meta; let t=(m.welcome||DEFAULT_WELCOME).rep
   return t.split(/\n\s*\n/).map(x=>x.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean); }
 function coverHTML(name,ret){ const m=S.meta, paras=RO?(S.welcomeParas||[]):welcomeParas(P());
   const contact=m.contactName||m.contactEmail?`<p class="cover-line">Questions? Contact ${esc(m.contactName||'us')}${m.contactEmail?' at <span class="nowrap">'+esc(m.contactEmail)+'</span>':''}.</p>`:'';
-  return `<div class="cover" id="cover"><p class="prepared">Prepared for <span>${esc(name||'[Participant name]')}</span></p>
+  return `<div class="cover" id="cover">${logoHTML()}<p class="prepared">Prepared for <span>${esc(name||'[Participant name]')}</span></p>
     ${paras.map(x=>`<p class="welcome">${esc(x)}</p>`).join('')}${contact}${ret?`<p class="cover-line">Please return your signed release by <b>${esc(ret)}</b>.</p>`:''}</div>`; }
 function buildHTML(){
   const V=viewModel(), p=P(), m=S.meta;
@@ -95,7 +95,7 @@ function buildHTML(){
       ${editing?`<button type="button" class="btn" data-act="doneedit">Done editing</button>`:`<button type="button" class="btn" data-act="edit">Edit text</button>`}
       ${!editing?`<button type="button" class="btn" data-act="export">Export packet</button>`:''}
       <button type="button" class="btn primary" data-act="save"${dirty?'':' disabled'}>Save</button>
-      ${!editing?`<span class="more"><button type="button" class="btn link" data-act="fresh">New release from this file</button><label class="btn link filebtn">Load from another copy<input type="file" id="loadfile" accept=".html,text/html" hidden></label></span>`:''}
+      ${!editing?`<span class="more"><label class="btn link filebtn">Load from another copy<input type="file" id="loadfile" accept=".html,text/html" hidden></label></span>`:''}
     </span>
     <span class="edstate" id="edstate" role="status">${dirty?'Unsaved changes.':(p&&p.name?'All changes saved.':'Blank release. Fill in the participant details, then save it under a new name.')}</span></div></header>`;
   const setup=(!RO&&p)?setupHTML(p,V):'';
@@ -140,13 +140,14 @@ function setupHTML(p,V){
       <label><span>Return by <span class="opt">(optional)</span></span><input type="date" id="p-return" value="${esc(p.returnBy||'')}"></label></div>
     <label class="chk"><input type="checkbox" id="p-minor"${p.minor?' checked':''}> Participant is under 18 (adds a parent or guardian signature)</label>
     <h3>Optional clauses</h3>${opt||'<p class="hint">There are no optional clauses yet.</p>'}
-    <details${editing?' open':''}><summary>Release details, contact, and versions</summary>
+    <details id="det"${editing||detOpen?' open':''}><summary>Release details, branding, contact, and versions</summary>
       <div class="meta-grid">
         <label>Release title<input id="m-title" value="${esc(m.title)}"></label>
         <label>Picture<input id="m-picture" value="${esc(m.picture)}"></label>
         <label>Producer<input id="m-producer" value="${esc(m.producer)}"></label>
         <label>Contact name<input id="m-contact" value="${esc(m.contactName||'')}" placeholder="Who participants can ask"></label>
         <label>Contact email or phone<input id="m-contactEmail" value="${esc(m.contactEmail||'')}"></label>
+        </div>${brandHTML()}<div class="meta-grid">
         <label>Release library version<input id="m-lib" value="${esc(m.libraryVersion)}"></label>
         <label>Notes version<input id="m-notes" value="${esc(m.notesVersion)}"></label>
       </div>
@@ -164,6 +165,41 @@ function problems(V){ const p=P(), out=[]; if(!p) return out;
   return out; }
 function refreshStatus(){ const st=document.getElementById('status'); if(st) st.innerHTML=statusHTML(viewModel()); }
 
+/* ---------- organization branding (logo + font) ---------- */
+const FONT_PRESETS={garamond:{label:'Garamond (default)',css:'"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif',pdf:'Times',word:'Garamond'},
+  serif:{label:'Times-style serif',css:'"Times New Roman",Times,serif',pdf:'Times',word:'Times New Roman'},
+  sans:{label:'Helvetica-style sans-serif',css:'Arial,"Helvetica Neue",Helvetica,sans-serif',pdf:'Helvetica',word:'Arial'}};
+const B=()=>{ S.meta.brand=S.meta.brand||{logo:'',logoW:0,logoH:0,font:'garamond',fontName:'',fontData:'',fontBold:''}; return S.meta.brand; };
+const customFont=()=>{ const b=B(); return b.font==='custom'&&b.fontData; };
+function applyBrand(){ const b=B(); let st=document.getElementById('brandfont'); if(!st){ st=document.createElement('style'); st.id='brandfont'; document.head.appendChild(st); }
+  if(customFont()){ st.textContent=`@font-face{font-family:"OrgFont";src:url(data:font/ttf;base64,${b.fontData});font-weight:400}`+(b.fontBold?`@font-face{font-family:"OrgFont";src:url(data:font/ttf;base64,${b.fontBold});font-weight:600 700}`:'');
+    document.documentElement.style.setProperty('--f-legal','"OrgFont",Georgia,serif'); }
+  else { st.textContent=''; document.documentElement.style.setProperty('--f-legal',(FONT_PRESETS[b.font]||FONT_PRESETS.garamond).css); } }
+const pdfLegal=()=>customFont()?'Org':(FONT_PRESETS[B().font]||FONT_PRESETS.garamond).pdf;
+const wordLegal=()=>customFont()?(B().fontName||'OrgFont'):(FONT_PRESETS[B().font]||FONT_PRESETS.garamond).word;
+const logoHTML=()=>{ const b=B(); return b.logo?`<img class="orglogo" src="${b.logo}" alt="${esc(S.meta.producer||'Organization')} logo">`:''; };
+const pdfLogo=(fitW,fitH,align)=>{ const b=B(); return b.logo?[{image:b.logo,fit:[fitW,fitH],alignment:align||'left',margin:[0,0,0,10]}]:[]; };
+function b64bytes(b64){ const s=atob(b64), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+function brandHTML(){ const b=B();
+  const fontOpts=Object.entries(FONT_PRESETS).map(([k,v])=>`<option value="${k}"${b.font===k?' selected':''}>${esc(v.label)}</option>`).join('')+`<option value="custom"${b.font==='custom'?' selected':''}>Your own font file…</option>`;
+  return `<div class="brand"><h3>Organization branding</h3>
+    <div class="meta-grid">
+      <label><span>Logo <span class="opt">(PNG or JPG)</span></span><input type="file" id="b-logo" accept="image/png,image/jpeg"></label>
+      <label><span>Font for the release and headings</span><select id="b-font">${fontOpts}</select></label>
+    </div>
+    ${b.logo?`<p class="logo-prev">${logoHTML()} <button type="button" class="mini danger" data-act="rmlogo">Remove logo</button></p>`:''}
+    ${b.font==='custom'?`<div class="meta-grid"><label><span>Font file, regular <span class="opt">(.ttf)</span></span><input type="file" id="b-font-r" accept=".ttf,font/ttf"></label>
+      <label><span>Font file, bold <span class="opt">(optional .ttf)</span></span><input type="file" id="b-font-b" accept=".ttf,font/ttf"></label></div>
+      <p class="hint">${b.fontData?`Using <b>${esc(b.fontName)}</b>${b.fontBold?' (regular and bold)':' (regular; bold is simulated)'}.`:'Choose a .ttf file. Until then, Garamond is used.'} The font is built into the files you export, so make sure your font license allows embedding.</p></div>`:''}
+    <p class="hint" id="b-msg" role="status"></p></div>`; }
+function readFile(f,as){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; as==='url'?r.readAsDataURL(f):r.readAsArrayBuffer(f); }); }
+async function onBrandFile(t){ const b=B(), f=t.files&&t.files[0], msg=t2=>{ const e=document.getElementById('b-msg'); if(e) e.textContent=t2; }; if(!f) return;
+  if(t.id==='b-logo'){ if(!/^image\/(png|jpeg)$/.test(f.type)) return msg('Use a PNG or JPG image.'); if(f.size>1.5e6) return msg('That image is over 1.5 MB. Use a smaller version.');
+    const url=await readFile(f,'url'); const img=new Image(); img.onload=()=>{ b.logo=url; b.logoW=img.naturalWidth; b.logoH=img.naturalHeight; setDirty(); render(); }; img.onerror=()=>msg('That image could not be read.'); img.src=url; return; }
+  if(!/\.ttf$/i.test(f.name)) return msg('Use a .ttf font file.'); if(f.size>3e6) return msg('That font file is over 3 MB.');
+  const buf=new Uint8Array(await readFile(f,'buf')); let bin=''; for(let i=0;i<buf.length;i+=8192) bin+=String.fromCharCode.apply(null,buf.subarray(i,i+8192)); const b64=btoa(bin);
+  if(t.id==='b-font-r'){ b.fontData=b64; b.fontName=f.name.replace(/\.ttf$/i,'').replace(/[-_](Regular|Roman|Book)$/i,'').replace(/[^\w ]+/g,' ').trim()||'OrgFont'; } else b.fontBold=b64;
+  setDirty(); render(); }
 /* ---------- reading DOM edits ---------- */
 function collectMeta(){ const g=id=>document.getElementById(id); if(!g('m-title')) return;
   S.meta.title=g('m-title').value.trim(); S.meta.picture=g('m-picture').value.trim(); S.meta.producer=g('m-producer').value.trim(); S.meta.libraryVersion=g('m-lib').value.trim(); S.meta.notesVersion=g('m-notes').value.trim();
@@ -240,23 +276,24 @@ const plainTerms=t=>t.replace(TERM,'$1');
 function participantHTML(p,V){ const today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   const view={clauses:V.clauses.map(c=>({...c,raw:c.text})),notes:V.notes,summary:V.summary.map(({h,b,s})=>({h,b,s})),missing:V.missing.map(({t})=>({t})),errors:[],missingFields:[],warnings:[],custom:[]};
   return docShell('Your Appearance Release',stateTag({readonly:true,meta:S.meta,prepared:p.name,exported:today,returnBy:p.returnBy?fmtDate(p.returnBy):'',welcomeParas:welcomeParas(p),view})); }
-function pdfFonts(){ pdfMake.fonts={Times:{normal:'Times-Roman',bold:'Times-Bold',italics:'Times-Italic',bolditalics:'Times-BoldItalic'},Helvetica:{normal:'Helvetica',bold:'Helvetica-Bold',italics:'Helvetica-Oblique',bolditalics:'Helvetica-BoldOblique'}}; }
+function pdfFonts(){ const b=B(); if(customFont()){ pdfMake.vfs=Object.assign(pdfMake.vfs||{},{'org-r.ttf':b.fontData,'org-b.ttf':b.fontBold||b.fontData}); }
+  pdfMake.fonts={Org:{normal:'org-r.ttf',bold:'org-b.ttf',italics:'org-r.ttf',bolditalics:'org-b.ttf'},Times:{normal:'Times-Roman',bold:'Times-Bold',italics:'Times-Italic',bolditalics:'Times-BoldItalic'},Helvetica:{normal:'Helvetica',bold:'Helvetica-Bold',italics:'Helvetica-Oblique',bolditalics:'Helvetica-BoldOblique'}}; }
 const pdfBlob=dd=>new Promise((res,rej)=>{ try{ pdfFonts(); pdfMake.createPdf(dd).getBlob(res); }catch(e){ rej(e); } });
 const footer=label=>(cp,pc)=>({text:`${label}  \u00B7  Page ${cp} of ${pc}`,alignment:'center',fontSize:7.5,color:'#5b6965',margin:[0,14,0,0],font:'Helvetica'});
-function signingDD(p,V){ const m=S.meta, content=[
+function signingDD(p,V){ const m=S.meta, LF=pdfLegal(), content=[...pdfLogo(150,44,'center'),
   {text:m.title.toUpperCase(),style:'t'},{text:`${m.producer}  \u00B7  \u201C${m.picture}\u201D`,style:'sub'},{text:`Participant: ${p.name}`,style:'sub',margin:[0,0,0,16]}];
   V.clauses.forEach(c=>{ const lines=plainTerms(c.text).split('\n'); lines.forEach((ln,i)=>content.push({text:i===0?[{text:(c.n?c.n+'. ':''),bold:true},{text:c.title+'. ',bold:true},ln]:ln,
     alignment:c.numbered===false||c.id==='signatures'||c.id==='guardian'?'left':'justify',margin:[0,0,0,i===lines.length-1?9:3]})); });
-  return {pageSize:'LETTER',pageMargins:[66,60,66,58],content,defaultStyle:{font:'Times',fontSize:10.5,lineHeight:1.22},
+  return {pageSize:'LETTER',pageMargins:[66,60,66,58],content,defaultStyle:{font:LF,fontSize:10.5,lineHeight:1.22},
     styles:{t:{fontSize:14,bold:true,alignment:'center',margin:[0,0,0,4]},sub:{fontSize:9.5,color:'#5b6965',alignment:'center'}},
     footer:footer(`Release library ${m.libraryVersion}  \u00B7  Explanatory Notes ${m.notesVersion}  \u00B7  Prepared for ${p.name}`),info:{title:`${m.title} - ${p.name}`}}; }
-function annotatedDD(p,V){ const m=S.meta, ACC='#0e5a55', MUT='#5b6965';
-  const cover=[{text:'PREPARED FOR',fontSize:7.5,color:MUT,characterSpacing:1},{text:p.name,font:'Times',fontSize:19,margin:[0,1,0,8]},
-    ...welcomeParas(p).map(x=>({text:x,font:'Times',fontSize:11.5,lineHeight:1.35,margin:[0,0,0,6]}))];
+function annotatedDD(p,V){ const LF=pdfLegal(), m=S.meta, ACC='#0e5a55', MUT='#5b6965';
+  const cover=[...pdfLogo(160,48,'left'),{text:'PREPARED FOR',fontSize:7.5,color:MUT,characterSpacing:1},{text:p.name,font:LF,fontSize:19,margin:[0,1,0,8]},
+    ...welcomeParas(p).map(x=>({text:x,font:LF,fontSize:11.5,lineHeight:1.35,margin:[0,0,0,6]}))];
   if(m.contactName||m.contactEmail) cover.push({text:`Questions? Contact ${m.contactName||'us'}${m.contactEmail?' at '+m.contactEmail:''}.`,color:MUT,margin:[0,0,0,2]});
   if(p.returnBy) cover.push({text:['Please return your signed release by ',{text:fmtDate(p.returnBy),bold:true},'.'],color:MUT});
   cover.push({canvas:[{type:'line',x1:0,y1:0,x2:516,y2:0,lineWidth:.5,lineColor:'#d3dcd9'}],margin:[0,14,0,16]});
-  const content=[...cover,{text:'Your Appearance Release, Explained',font:'Times',fontSize:17,bold:true},{text:m.title,font:'Times',fontSize:10.5,italics:true,margin:[0,1,0,0]},
+  const content=[...cover,{text:'Your Appearance Release, Explained',font:LF,fontSize:17,bold:true},{text:m.title,font:LF,fontSize:10.5,italics:true,margin:[0,1,0,0]},
     {text:`${m.producer}  \u00B7  \u201C${m.picture}\u201D  \u00B7  Prepared for ${p.name}  \u00B7  Notes ${m.notesVersion}`,color:MUT,fontSize:8.5,margin:[0,2,0,10]},
     {table:{widths:['*'],body:[[{text:[{text:'Not part of the agreement. ',bold:true,color:ACC},'The contract text in the left column is the same as the release you are asked to sign. The right column explains it. Only the contract text is binding (see the Explanatory Notes clause).'],fillColor:'#eef3f1',margin:[8,6,8,6]}]]},layout:'noBorders',margin:[0,0,0,12]},
     {text:'Key terms at a glance',style:'h'},
@@ -267,17 +304,25 @@ function annotatedDD(p,V){ const m=S.meta, ACC='#0e5a55', MUT='#5b6965';
   V.clauses.forEach(c=>{ const notes=[]; const lines=c.text.split('\n').map((ln,li)=>{ const segs=[]; let last=0;
       ln.replace(TERM,(mm,ph,k,i)=>{ if(i>last) segs.push(ln.slice(last,i)); fn++; notes.push({n:fn,ph,t:V.notes[k]||''}); segs.push({text:ph,background:'#f3e7be'},{text:String(fn),sup:true,color:ACC,fontSize:8.5}); last=i+mm.length; return mm; });
       if(last<ln.length) segs.push(ln.slice(last)); return {text:li===0?[{text:(c.n?'\u00A7 '+c.n+'  ':''),color:ACC,bold:true,font:'Helvetica',fontSize:8.5},{text:c.title+'. ',bold:true},...segs]:segs,margin:[0,0,0,2]}; });
-    body.push([{stack:lines,font:'Times',fontSize:9.8,lineHeight:1.45,margin:[0,4,10,4]},
+    body.push([{stack:lines,font:LF,fontSize:9.8,lineHeight:1.45,margin:[0,4,10,4]},
       {stack:[{text:c.plain,fontSize:8.8,margin:[0,0,0,notes.length?5:0]},...notes.map(x=>({text:[{text:x.n+'. ',bold:true,color:ACC},{text:x.ph+': ',bold:true},x.t],fontSize:7.6,color:'#36423f',margin:[0,0,0,3]}))],fillColor:'#eef3f1',margin:[6,4,6,4]}]); });
   content.push({table:{headerRows:1,widths:['57%','43%'],body},layout:{hLineWidth:(i)=>i===1?1:.5,vLineWidth:()=>0,hLineColor:(i)=>i===1?ACC:'#d3dcd9',paddingLeft:()=>0,paddingRight:()=>0}});
   return {pageSize:'LETTER',pageMargins:[48,48,48,54],content,defaultStyle:{font:'Helvetica',fontSize:8.8,lineHeight:1.2,color:'#1b2422'},
-    styles:{h:{font:'Times',fontSize:12.5,bold:true,margin:[0,14,0,6]},colh:{fontSize:7,bold:true,color:MUT,characterSpacing:.6,margin:[0,0,0,3]}},
+    styles:{h:{font:LF,fontSize:12.5,bold:true,margin:[0,14,0,6]},colh:{fontSize:7,bold:true,color:MUT,characterSpacing:.6,margin:[0,0,0,3]}},
     footer:footer(`Explanatory Notes ${m.notesVersion}  \u00B7  Prepared for ${p.name}  \u00B7  Not part of the agreement`),info:{title:`${m.title} (annotated) - ${p.name}`}}; }
 /* ---------- Word export ---------- */
 function wordBlob(kind,p,V){
   const D=window.docx; if(!D) throw new Error('The Word library is missing from this file.');
-  const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle,AlignmentType,PageBreak,LevelFormat,Footer,PageNumber,HeadingLevel}=D;
-  const m=S.meta, LEGAL='Times New Roman', UI='Arial', INK='1B2422', MUTED='5B6965', ACC='0E5A55', RULE='D3DCD9', SOFT='EEF3F1', MARK='F3E7BE', NOTE='36423F';
+  const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle,AlignmentType,PageBreak,LevelFormat,Footer,PageNumber,HeadingLevel,ImageRun,CharacterSet,SimpleField,BookmarkStart,BookmarkEnd}=D;
+  // Note numbers are Word fields: the marker in the contract text is an automatic counter (SEQ), wrapped in a bookmark;
+  // the number beside each note is a cross-reference (REF) to that bookmark, so numbers renumber when notes are added or removed.
+  const fieldRun=(instr,text,fmt)=>{ const f=new SimpleField(instr); f.root.push(new TextRun({text,...fmt})); return f; };
+  const noteMark=n=>[new BookmarkStart('ReleaseNote'+n,n),fieldRun('SEQ ReleaseNote \\* ARABIC',String(n),{font:UI,size:22,superScript:true,color:ACC}),new BookmarkEnd(n)];
+  const noteRef=n=>fieldRun('REF ReleaseNote'+n+' \\h',String(n),{bold:true,color:ACC,size:15});
+  const bb=B(), logoPara=align=>{ if(!bb.logo) return []; const sc=Math.min(160/bb.logoW,48/bb.logoH,1), type=bb.logo.startsWith('data:image/png')?'png':'jpg';
+    return [new Paragraph({alignment:align,spacing:{after:160},children:[new ImageRun({type,data:b64bytes(bb.logo.split(',')[1]),transformation:{width:Math.round(bb.logoW*sc),height:Math.round(bb.logoH*sc)}})]})]; };
+  const fontsOpt=customFont()?{fonts:[{name:wordLegal(),data:b64bytes(bb.fontData),characterSet:CharacterSet.ANSI}]}:{};
+  const m=S.meta, LEGAL=wordLegal(), UI='Arial', INK='1B2422', MUTED='5B6965', ACC='0E5A55', RULE='D3DCD9', SOFT='EEF3F1', MARK='F3E7BE', NOTE='36423F';
   const W=10080, none={style:BorderStyle.NONE,size:0,color:'FFFFFF'}, top={top:{style:BorderStyle.SINGLE,size:4,color:RULE},bottom:none,left:none,right:none};
   const page={size:{width:12240,height:15840},margin:{top:1080,bottom:1080,left:1080,right:1080}};
   const footer=label=>({default:new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER,children:[
@@ -291,19 +336,19 @@ function wordBlob(kind,p,V){
   const head=c=>[...(c.n?[new TextRun({text:c.n+'.  ',font:LEGAL,size:23,bold:true})]:[]),new TextRun({text:c.title+'. ',font:LEGAL,size:23,bold:true,smallCaps:true})];
 
   if(kind==='sign'){
-    const kids=[new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:60},children:[new TextRun({text:m.title.toUpperCase(),font:LEGAL,size:28,bold:true})]}),
+    const kids=[...logoPara(AlignmentType.CENTER),new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:60},children:[new TextRun({text:m.title.toUpperCase(),font:LEGAL,size:28,bold:true})]}),
       new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:40},children:[new TextRun({text:`${m.producer}  ·  “${m.picture}”`,font:LEGAL,size:21,color:MUTED})]}),
       new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:300},children:[new TextRun({text:`Participant: ${p.name}`,font:LEGAL,size:21,color:MUTED})]})];
     V.clauses.forEach(c=>{ const lines=c.text.split('\n'), sig=c.id==='signatures'||c.id==='guardian';
       lines.forEach((ln,i)=>kids.push(new Paragraph({alignment:sig?AlignmentType.LEFT:AlignmentType.JUSTIFIED,spacing:{after:i===lines.length-1?200:80,line:300},
         children:[...(i===0?head(c):[]),...runsOf(ln,ph=>[new TextRun({text:ph,font:LEGAL,size:23})])]}))); });
-    return Packer.toBlob(new Document({creator:m.producer,title:`${m.title} - ${p.name}`,styles,
+    return Packer.toBlob(new Document({...fontsOpt,creator:m.producer,title:`${m.title} - ${p.name}`,styles,
       sections:[{properties:{page},footers:footer(`Release library ${m.libraryVersion}  ·  Explanatory Notes ${m.notesVersion}  ·  Prepared for ${p.name}`),children:kids}]}));
   }
 
   // annotated copy
   let fn=0;
-  const kids=[new Paragraph({spacing:{after:0},children:[new TextRun({text:'PREPARED FOR',size:15,color:MUTED,characterSpacing:30})]}),
+  const kids=[...logoPara(AlignmentType.LEFT),new Paragraph({spacing:{after:0},children:[new TextRun({text:'PREPARED FOR',size:15,color:MUTED,characterSpacing:30})]}),
     new Paragraph({spacing:{after:160},children:[new TextRun({text:p.name,font:LEGAL,size:40})]}),
     ...welcomeParas(p).map(x=>new Paragraph({spacing:{after:120,line:320},children:[new TextRun({text:x,font:LEGAL,size:24})]}))];
   if(m.contactName||m.contactEmail) kids.push(new Paragraph({spacing:{after:40},children:[new TextRun({text:`Questions? Contact ${m.contactName||'us'}${m.contactEmail?' at '+m.contactEmail:''}.`,color:MUTED})]}));
@@ -331,16 +376,16 @@ function wordBlob(kind,p,V){
     const ahead=[...(c.n?[new TextRun({text:'\u00A7 '+c.n+'  ',font:UI,size:17,bold:true,color:ACC})]:[]),new TextRun({text:c.title+'. ',font:LEGAL,size:21,bold:true})];
     const left=lines.map((ln,i)=>{ const runs=[]; let last=0;
       ln.replace(TERM,(mm,ph,k,j)=>{ if(j>last) runs.push(new TextRun({text:ln.slice(last,j),font:LEGAL,size:21})); const id=++fn; notes.push({id,ph,t:V.notes[k]||''});
-        runs.push(new TextRun({text:ph,font:LEGAL,size:21,shading:{type:ShadingType.CLEAR,color:'auto',fill:MARK}}),new TextRun({text:String(id),font:UI,size:22,superScript:true,color:ACC})); last=j+mm.length; return mm; });
+        runs.push(new TextRun({text:ph,font:LEGAL,size:21,shading:{type:ShadingType.CLEAR,color:'auto',fill:MARK}}),...noteMark(id)); last=j+mm.length; return mm; });
       if(last<ln.length) runs.push(new TextRun({text:ln.slice(last),font:LEGAL,size:21}));
       return new Paragraph({spacing:{after:i===lines.length-1?0:40,line:276},children:[...(i===0?ahead:[]),...runs]}); });
     const right=[new Paragraph({spacing:{after:notes.length?100:0,line:240},children:[new TextRun({text:c.plain,size:18})]}),
-      ...notes.map(x=>new Paragraph({spacing:{after:50,line:228},children:[new TextRun({text:x.id+'. ',bold:true,color:ACC,size:15}),new TextRun({text:x.ph+': ',bold:true,size:15,color:NOTE}),new TextRun({text:x.t,size:15,color:NOTE})]}))];
+      ...notes.map(x=>new Paragraph({spacing:{after:50,line:228},children:[noteRef(x.id),new TextRun({text:'. ',bold:true,color:ACC,size:15}),new TextRun({text:x.ph+': ',bold:true,size:15,color:NOTE}),new TextRun({text:x.t,size:15,color:NOTE})]}))];
     rows.push(new TableRow({children:[
       new TableCell({width:{size:L,type:WidthType.DXA},borders:top,margins:{top:100,bottom:100,right:200},children:left}),
       new TableCell({width:{size:R,type:WidthType.DXA},borders:top,shading:{type:ShadingType.CLEAR,color:'auto',fill:SOFT},margins:{top:100,bottom:100,left:140,right:140},children:right})]})); });
   kids.push(new Table({width:{size:W,type:WidthType.DXA},columnWidths:[L,R],rows}));
-  return Packer.toBlob(new Document({creator:m.producer,title:`${m.title} (annotated) - ${p.name}`,styles,
+  return Packer.toBlob(new Document({...fontsOpt,creator:m.producer,title:`${m.title} (annotated) - ${p.name}`,styles,
     numbering:{config:[{reference:'bul',levels:[{level:0,format:LevelFormat.BULLET,text:'•',alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:360,hanging:240}}}}]}]},
     sections:[{properties:{page},footers:footer(`Explanatory Notes ${m.notesVersion}  ·  Prepared for ${p.name}  ·  Not part of the agreement`),children:kids}]}));
 }
@@ -375,7 +420,7 @@ async function exportTo(kind,i){ if(editing||dirty){ showExport({}); return; } c
   }catch(e){ if(e&&e.name==='AbortError') return; showExport({msg:'Something went wrong while saving ('+(e&&e.message||e)+'). Try downloading the files one at a time.'}); } }
 
 function upgradeFrom(d){ const N=clone(S), base=d.baseline?.texts||{}, kept=[];
-  N.participant=d.participant; ['title','picture','producer','contactName','contactEmail'].forEach(k=>{ if(d.meta?.[k]!=null) N.meta[k]=d.meta[k]; });
+  N.participant=d.participant; ['title','picture','producer','contactName','contactEmail','brand'].forEach(k=>{ if(d.meta?.[k]!=null) N.meta[k]=d.meta[k]; });
   const w=(d.meta?.welcome||'').trim(); N.meta.welcome=(!w||OLD_WELCOMES.includes(w)||w===DEFAULT_WELCOME)?'':w;
   const dIds=new Set(d.clauses.map(c=>c.id));
   N.clauses=N.clauses.filter(c=>!(base[c.id]!=null&&!dIds.has(c.id)));   // clauses the old file deliberately deleted
@@ -401,6 +446,7 @@ document.addEventListener('click',e=>{
       case 'tofolder': exportTo('folder'); return;
       case 'bump': collect(); S.meta.libraryVersion=nextVersion(S.meta.libraryVersion); exportPanel=null; setDirty(); render();
         document.getElementById('edstate').textContent=`Marked as ${S.meta.libraryVersion}. Save to record it, then export.`; return;
+      case 'rmlogo': collect(); Object.assign(B(),{logo:'',logoW:0,logoH:0}); setDirty(); render(); return;
       case 'fresh': if(a.dataset.confirm!=='1'){ a.dataset.confirm='1'; a.textContent='Click again to clear the participant details'; return; }
         collect(); S.participant={name:'',minor:false,include:{...S.participant.include},values:{}}; saveHandle=null; exportPanel=null; setDirty(); render();
         document.getElementById('edstate').textContent='Participant details cleared. The clauses and notes are kept. Saving will ask for a new file name, so the original file stays as it was.'; document.getElementById('p-name')?.focus(); return;
@@ -421,6 +467,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('.x')||!e.target.closest('#note')) hide();
 });
 document.addEventListener('change',e=>{ if(RO) return;
+  if(['b-logo','b-font-r','b-font-b'].includes(e.target.id)){ collect(); onBrandFile(e.target); return; }
+  if(e.target.id==='b-font'){ collect(); B().font=e.target.value; setDirty(); render(); return; }
   if(e.target.id==='fmt-pdf'||e.target.id==='fmt-word'){ fmts[e.target.id.slice(4)]=e.target.checked; if(!fmts.pdf&&!fmts.word) fmts[e.target.id==='fmt-pdf'?'word':'pdf']=true; showExport({}); return; }
   if(e.target.id==='loadfile'&&e.target.files[0]){ const fr=new FileReader(); fr.onload=()=>{ const st=document.getElementById('edstate');
       const m=/<script type="application\/json" id="state">([\s\S]*?)<\/script>/.exec(fr.result);
@@ -451,6 +499,7 @@ document.addEventListener('keydown',e=>{ const t=e.target.closest&&e.target.clos
 document.addEventListener('paste',e=>{ if(!editing||!e.target.closest('[contenteditable]')) return; e.preventDefault(); document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain')); });
 addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
 addEventListener('resize',()=>{ if(cur) place(cur); });
+document.addEventListener('toggle',e=>{ if(e.target.id==='det') detOpen=e.target.open; },true);
 function route(){ const v=['summary','read','compare'].includes(location.hash.slice(1))?location.hash.slice(1):'summary';
   root.querySelectorAll('nav.tabs a').forEach(a=>{ if(a.dataset.v===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   document.getElementById('v-summary').hidden=v!=='summary'; document.getElementById('v-doc').hidden=v==='summary'; document.getElementById('doc').classList.toggle('compare',v==='compare'); }
