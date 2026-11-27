@@ -1,0 +1,333 @@
+{
+ "meta": {
+  "title": "Documentary Appearance Release",
+  "picture": "[Working Title]",
+  "producer": "[Production Company], LLC",
+  "libraryVersion": "v1.1",
+  "notesVersion": "v1.1",
+  "welcome": ""
+ },
+ "fields": {
+  "fee": {
+   "label": "Fee",
+   "hint": "e.g. $500",
+   "type": "text"
+  },
+  "withdrawal_date": {
+   "label": "Withdrawal deadline",
+   "type": "date"
+  },
+  "notice_email": {
+   "label": "Email for withdrawal notices",
+   "hint": "producer's address",
+   "type": "email"
+  }
+ },
+ "clauses": [
+  {
+   "id": "preamble",
+   "kind": "standard",
+   "numbered": false,
+   "title": "Preamble",
+   "text": "For [[good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged|consideration]], the undersigned (“I” or “Participant”) hereby grants to [Production Company], LLC, and its [[licensees, successors, and assigns|successors]] (collectively, “Producer”), the rights set forth below in connection with the documentary motion picture currently entitled “[Working Title]” (the “Picture”).",
+   "plain": "You are giving the production company, and anyone it later sells or licenses these rights to, the permissions listed below for this film. By signing, you confirm you are getting something in return."
+  },
+  {
+   "id": "grant",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Grant of Rights",
+   "text": "Producer may photograph, film, and record me, my voice, and my actions, and may use my name, image, voice, biographical information, and statements (collectively, my [[“Likeness”|likeness]]), and any recordings of me (the “Recordings”), in and in connection with the Picture and any versions, excerpts, sequels, series, and [[derivative works|derivative]] thereof, and in the [[advertising, publicity, and promotion|promo]] of any of the foregoing, in [[any and all media now known or hereafter devised|media]], [[throughout the universe|universe]], [[in perpetuity|perpetuity]].",
+   "plain": "The producer can film you and use your name, face, voice, life details, and what you say, in this film, in other versions of it, in spin-offs, and in trailers, posters, and ads. This covers every format, including ones not invented yet, everywhere in the world, with no end date."
+  },
+  {
+   "id": "ownership",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Ownership",
+   "text": "I acknowledge that Producer is the [[sole and exclusive owner|owner]] of all rights, including copyright, in and to the Picture and the Recordings, and that I have no ownership interest in either.",
+   "plain": "The producer owns the film and all the footage of you, including your interviews. You don't own any of it."
+  },
+  {
+   "id": "editing",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Editing; No Obligation to Use",
+   "text": "Producer may [[edit, modify, add to, and/or delete|edit]] material; [[juxtapose any part of the Picture with any other material|juxtapose]]; [[change the sequence of events or of any questions posed and/or answers given|sequence]]; [[fictionalize persons or events|fictionalize]], including through dramatizations and reenactments; and make any other changes Producer deems appropriate. Producer has [[no obligation to use|noobligation]] the Recordings or my Likeness in the Picture or otherwise.",
+   "plain": "The producer has full control of the edit. They can cut, combine, and reorder what you say and do, including pairing an answer with a different question. They can add dramatized or reenacted scenes. They can also leave you out of the film entirely."
+  },
+  {
+   "id": "ai",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Synthetic Media",
+   "text": "Notwithstanding {ref:editing}, Producer shall not create or use a [[digital replica|replica]] of my voice or likeness (a computer-generated simulation that an ordinary viewer could not readily distinguish from my real voice or likeness), or [[digitally alter my image or voice so that I appear to say or do anything I did not actually say or do|alter]], without my [[separate written consent|aiconsent]], which shall include a reasonably specific description of the intended use and shall apply only to the Picture. Producer shall not use the Recordings or my Likeness to [[train or fine-tune any artificial intelligence model|training]] without my separate written consent. Consent is not required for [[customary post-production changes|postprod]], including editing, color correction, audio cleanup, and adjustments to timing, pitch, clarity, or continuity; changes required for broadcast standards, ratings, or the licensing of the Picture in a particular market; subtitles, dubbing, and [[the adjustment of lip or facial movement to match a foreign-language version|lipsync]]; or accessibility features such as audio description.",
+   "plain": "The producer can't use AI to create a fake version of your voice or face, make it look like you said or did something you didn't, or train an AI system on your footage, unless you separately agree in writing to a specific use in this film. Normal editing and cleanup, subtitles, dubbing, and accessibility features don't need your consent."
+  },
+  {
+   "id": "nature",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Nature of the Picture; No Reliance",
+   "text": "I understand that the Picture may be documentary, journalistic, satirical, or entertainment in nature, and that it may portray me in a manner I do not like or agree with. I am [[not relying on any promise or statement|noreliance]] by Producer or its representatives regarding the content, nature, tone, or subject matter of the Picture, or how I will be portrayed, except as expressly set forth in this Release.",
+   "plain": "You understand the film might show you in a way you don't like. Anything you were told about the film's content, tone, or how you'll come across doesn't count unless it is written into this release."
+  },
+  {
+   "id": "release",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Release and Waiver of Claims",
+   "text": "I hereby [[release, discharge, and agree not to sue|release]] Producer and its distributors, licensees, and assigns, and their respective officers, employees, and agents (the “Released Parties”), from any and all claims, demands, and liabilities, [[whether known or unknown|unknown]], arising out of or in connection with the exercise of the rights granted in this Release, including, without limitation, claims for [[defamation|defamation]], [[invasion of privacy, false light, or violation of the right of publicity|privacy]], [[intentional or negligent infliction of emotional distress|iied]], breach of contract, and [[fraud|fraud]].",
+   "plain": "You give up the right to sue the producer, the distributors, and the people who work for them over anything that comes from using your footage as this release allows. That includes claims that the film damaged your reputation, invaded your privacy, caused you emotional distress, or that you were misled. It covers problems you can't foresee today."
+  },
+  {
+   "id": "remedies",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Remedies",
+   "text": "In the event of any breach of this Release by Producer, my [[sole remedy shall be an action at law for money damages|moneyonly]], if any. In no event shall I be entitled to [[enjoin, restrain, or otherwise interfere with|enjoin]] the production, distribution, exhibition, advertising, or other exploitation of the Picture.",
+   "plain": "If the producer breaks this agreement, the most you can do is sue for money. You can't ask a court to stop or delay the film's release."
+  },
+  {
+   "id": "withdrawal",
+   "kind": "optional",
+   "numbered": true,
+   "title": "Withdrawal of Consent",
+   "text": "[[Notwithstanding|notwithstanding]] {ref:grant}, {ref:remedies}, and {ref:materials}, I may [[revoke this Release by written notice|revoke]] [[received by Producer on or before|received]] {withdrawal_date} (the “Withdrawal Deadline”), sent by email to {notice_email}. If I timely revoke this Release, Producer shall not include my Likeness, the Recordings, or the Materials in the Picture, or in any advertising or promotion of the Picture first released after Producer receives my notice, and Producer shall, at my written request, [[delete the Recordings in its possession|delete]], except as required by law. Revocation shall not require me to [[return any payment already made to me|keeppay]] under {ref:payment}, and Producer shall owe me no further payment. After the Withdrawal Deadline, this Release shall be [[irrevocable in accordance with its terms|irrevocable]].",
+   "plain": "Until {withdrawal_date}, you can change your mind. Email {notice_email} to say you're withdrawing. The producer then won't use you, your footage, or your materials in the film or in new ads, and will delete your footage if you ask. You keep any payment you've already received. After that date, you can't withdraw.",
+   "label": "Right to withdraw consent by a set date"
+  },
+  {
+   "id": "payment",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Payment",
+   "text": "[[In full consideration|fullconsideration]] of the rights granted in this Release, Producer shall pay me the sum of {fee}. No further payment shall be owed to me for any use of the rights granted in this Release.",
+   "plain": "This is the only payment you get, however the film is used and however much it earns."
+  },
+  {
+   "id": "materials",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Materials",
+   "text": "If I provide Producer with any photographs, home videos, documents, artwork, or other materials (the “Materials”), I grant Producer a [[non-exclusive, irrevocable license|license]] to use the Materials on the same terms as the Recordings, and I [[represent that I own or control|ownmaterials]] all rights in the Materials.",
+   "plain": "If you give the producer your own photos, videos, or documents, you keep owning them, but the producer can use them in the same ways as your footage, permanently. You're promising they're yours to give."
+  },
+  {
+   "id": "assignment",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Assignment; Binding Effect",
+   "text": "Producer may [[assign or license this Release|assign]], in whole or in part, to any person or entity. This Release shall be [[binding upon my heirs, executors, and personal representatives|heirs]].",
+   "plain": "The producer can transfer these rights to another company, such as a streamer or distributor. The release keeps applying after your death and binds your family and estate."
+  },
+  {
+   "id": "reps",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Representations; Indemnity",
+   "text": "I [[represent and warrant|warrant]] that I am at least eighteen (18) years of age (or that my parent or legal guardian has signed below), that I am free to enter into this Release, that I am not a member of any union or guild whose agreements would govern my appearance, and that nothing I say or provide will violate the rights of any third party. I agree to [[indemnify and hold harmless|indemnify]] the Released Parties from any claims arising from a breach of these representations.",
+   "plain": "You promise these statements are true. If one of them turns out to be false, for example you hand over a photo someone else owns, you may have to cover the producer's resulting costs."
+  },
+  {
+   "id": "payola",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Payments for Mentions",
+   "text": "I have not paid or received, and will not pay or accept, any money or other [[valuable consideration for including any product, service, or matter|payola]] in the Picture, except as disclosed to Producer in writing.",
+   "plain": "If anyone pays you, or gives you something of value, to mention a product or cause in the film, you must tell the producer in writing."
+  },
+  {
+   "id": "confidentiality",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Confidentiality",
+   "text": "Until the initial public release of the Picture, I will not disclose to any third party [[confidential information|confidential]] regarding the Picture’s content or production, except to my attorneys, advisors, and immediate family.",
+   "plain": "Until the film comes out, you agree not to share inside information about it, except with your lawyer, advisors, and close family."
+  },
+  {
+   "id": "entire",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Entire Agreement; Governing Law",
+   "text": "This Release constitutes the [[entire agreement|entire]] between me and Producer regarding its subject matter and supersedes all prior understandings, written or oral. It may be modified only in a writing signed by both parties. This Release shall be governed by the laws of the State of New York, and any dispute shall be resolved [[exclusively in the state or federal courts located in New York County|venue]].",
+   "plain": "This document is the whole deal. Earlier conversations or emails don't count unless they're written into it, and any change needs both signatures. Disputes are decided under New York law, in New York City courts."
+  },
+  {
+   "id": "explanatory",
+   "kind": "standard",
+   "numbered": true,
+   "title": "Explanatory Notes",
+   "text": "The plain-language explanations accompanying this Release (the “Explanatory Notes”) are provided for my convenience only. They [[are not part of this Release|notpart]], do not modify or interpret any of its terms, and create no rights or obligations. If any Explanatory Note differs from the text of this Release, [[the text of this Release controls|controls]]. I have had the opportunity to review this Release and the Explanatory Notes with an attorney of my choosing.",
+   "plain": "These notes are here to help you understand the release. Only the release text itself is binding. If a note and the text ever seem to say different things, the text wins, so ask before you sign.",
+   "added": true
+  },
+  {
+   "id": "signatures",
+   "kind": "standard",
+   "numbered": false,
+   "title": "Signatures",
+   "text": "I have read this Release and the Explanatory Notes (version {notes_version}) and understand its terms. I sign it voluntarily.\n\nParticipant signature: ____________________   Date: __________\nPrinted name: {participant_name}",
+   "plain": "Sign only if you understand the release and are choosing freely."
+  },
+  {
+   "id": "guardian",
+   "kind": "minor",
+   "numbered": false,
+   "title": "Parent or Guardian Consent",
+   "text": "[[I am the parent or legal guardian|minor]] of the Participant. I consent to and join in this Release on the Participant’s behalf and agree to be bound by its terms.\n\nParent/guardian signature: ____________________   Date: __________\nPrinted name and relationship: ____________________",
+   "plain": "Because the participant is under 18, a parent or guardian signs too, agreeing to the same terms on the participant's behalf."
+  }
+ ],
+ "notes": {
+  "consideration": "A contract needs an exchange. This sentence says you got something of value (the payment in {ref:payment}, or the chance to appear). It makes it hard to argue later that the deal is invalid because you got nothing.",
+  "successors": "The rights don't stay with this company. Anyone it sells, licenses, or transfers them to, such as a distributor or streaming service, gets the same rights.",
+  "likeness": "A defined term. Wherever “Likeness” appears later, it means all of this together: your name, image, voice, life details, and statements.",
+  "derivative": "New works built from this film, such as a re-cut, a series, a podcast, or a scripted dramatization based on it.",
+  "promo": "Your face, voice, and words can appear in trailers, posters, social media clips, and press, not just in the film itself. Promotional clips are short and can be shown without the surrounding context.",
+  "media": "Every format: theaters, TV, streaming, social media, and formats that don't exist yet. Limits on artificial intelligence are set out separately in {ref:ai}.",
+  "universe": "Everywhere, with no limit on country or region. The phrase is standard and is meant to be as broad as possible.",
+  "perpetuity": {
+   "_": "Forever. There is no end date, and you can't take back the permission later.",
+   "withdrawal": "Forever. There is no end date. You can take the permission back only by withdrawing before {withdrawal_date}, under {ref:withdrawal}."
+  },
+  "owner": "Copyright in the footage belongs to the producer. Unless you negotiate it separately, you have no right to copies of your interviews, to review unused footage, or to ask for it to be deleted.",
+  "edit": "The producer decides what stays in and what comes out. You don't get approval over the cut unless that is added in writing.",
+  "juxtapose": "Your footage can be placed next to other footage, music, or archival material. What sits next to a clip can change how viewers read it.",
+  "sequence": "An answer you gave to one question can appear after a different question, and events can be shown in a different order from how they happened. This is the broadest editing right in the release, and insurers commonly require it.",
+  "fictionalize": "The film can include dramatized or reenacted scenes involving you or events in your life, including scenes that are partly invented. This is standard insurer language; it is broader than many participants expect from a documentary.",
+  "noobligation": "You could be filmed and then cut out completely. The producer doesn't have to use your footage or tell you whether it was used.",
+  "noreliance": "If someone told you the film would be positive, or that you'd be shown a certain way, that promise likely can't be enforced unless it is written into this release. Courts have relied on clauses like this to dismiss participants' fraud claims. Get any promise that matters to you added in writing before you sign.",
+  "release": "This is the central waiver. You agree not to bring these kinds of lawsuits about the film. Courts generally enforce clear releases like this one, so assume it will hold.",
+  "unknown": "The waiver covers problems you can't foresee when you sign, not only ones you know about today.",
+  "defamation": "A claim that something false was said or shown about you that harmed your reputation. You're giving up this claim as it relates to the film.",
+  "privacy": "Claims that the film exposed private facts, showed you in a misleading light, or used your identity without permission. Signing gives that permission and waives these claims.",
+  "iied": "A claim that the film's conduct caused you serious emotional harm. You're waiving it. This is one reason it matters to ask about mental-health support before filming.",
+  "fraud": "A claim that you were tricked into signing or participating. Together with {ref:nature}, this makes it very difficult to challenge the release later by saying you were misled about the film.",
+  "moneyonly": "Even if the producer breaks a promise in this release, your only option is to sue for money, and only for losses you can prove.",
+  "enjoin": "To get a court order stopping something. You can't use the courts to block, delay, or change the film's release, ads, or distribution.",
+  "fullconsideration": "This payment covers everything: the film, trailers, sequels, every format, forever. There are no royalties or profit share unless you negotiate them separately.",
+  "license": {
+   "_": "Non-exclusive: you still own your materials and can use them elsewhere. Irrevocable: once you hand them over, you can't take back the producer's permission to use them.",
+   "withdrawal": "Non-exclusive: you still own your materials and can use them elsewhere. Irrevocable: after {withdrawal_date}, you can't take back the producer's permission to use them. Before that date, withdrawing under {ref:withdrawal} covers your materials too."
+  },
+  "ownmaterials": "You're promising that you have the right to share these items. If a photo was taken by someone else, they may own it. Ask the producer before handing over anything you didn't create.",
+  "assign": "The producer can sell or transfer these rights without asking you. You might end up dealing with a company you never signed with.",
+  "heirs": "The release keeps applying after you die. Your family and estate are bound by it and can't revoke it.",
+  "warrant": "A formal promise that these statements are true. If one isn't, you may be in breach of the contract.",
+  "indemnify": "You agree to cover the producer's costs, such as legal fees or settlements, if a claim arises because one of your promises in this section was untrue. That includes a claim from someone you talked about on camera. Ask the producer whether they'll limit this, especially if you plan to talk about other people.",
+  "payola": "Federal law requires broadcasters to disclose paid mentions. If anyone gives you money or gifts to mention a product, business, or cause, the producer needs to know.",
+  "confidential": "Like a short non-disclosure agreement. It ends when the film is publicly released, and it still lets you talk to your lawyer, advisors, and close family.",
+  "entire": "Promises made in conversations, texts, or emails before signing don't count unless they're written into this document.",
+  "venue": "Any lawsuit about this release has to be filed in New York City, which may mean traveling there or hiring a New York lawyer.",
+  "notpart": "This clause makes sure the notes help you understand the release without changing it. It is included so that both you and the producer can rely on the text alone.",
+  "controls": "If something in a note seems different from the contract wording, the contract wording is what counts. Ask the producer or your lawyer about any difference before signing.",
+  "minor": "Contracts signed for children are treated differently in different states. Some let a minor cancel the contract later, and some require court approval. Producers should check with counsel. Where possible, both parents or guardians should sign.",
+  "replica": "A computer-made copy of your voice or face realistic enough that viewers couldn't tell it from the real you. The producer can't make or use one without your separate written consent.",
+  "alter": "Using technology to change footage of you so you appear to say or do something you never said or did. This also needs your separate written consent.",
+  "aiconsent": "A signature on top of this release, for a specific described use in this film only. Signing this release does not give that consent.",
+  "training": "The producer can't feed your footage, voice, or image into an AI system to teach it, without asking you separately.",
+  "postprod": "The normal finishing work every film goes through. None of it changes what you said or did.",
+  "lipsync": "For foreign-language versions, the producer may adjust your lip movements so they match the dubbed voice. This is a small AI-type change you agree to in advance by signing.",
+  "notwithstanding": "This clause overrides the sections it names. Until the deadline, the “forever” permission and the rule against stopping the film don't stop you from withdrawing.",
+  "revoke": "You cancel your permission by sending a written notice to the email address listed. A phone call or a conversation on set may not count, so put it in writing and keep a copy.",
+  "received": "The producer must receive your notice by the deadline. Sending it at the last minute risks missing it, so don't wait until the final day.",
+  "delete": "If you ask in writing, the producer must delete the footage of you that it holds, unless a law requires it to keep some of it.",
+  "keeppay": "Withdrawing doesn't mean paying anything back. You keep what you've already been paid, but you won't get any more.",
+  "irrevocable": "After the deadline, the rest of the release applies in full and you can no longer withdraw."
+ },
+ "summary": [
+  {
+   "h": "What you're giving",
+   "b": "Permission to film you and use your name, image, voice, life details, and words in this film, its versions and spin-offs, and its trailers and ads.",
+   "s": "{num:grant}"
+  },
+  {
+   "h": "Where and for how long",
+   "b": "Every format, including future ones, everywhere, forever. You can't take the permission back.",
+   "s": "{num:grant}",
+   "alt": {
+    "withdrawal": "Every format, including future ones, everywhere, forever. You can take the permission back only until {withdrawal_date}."
+   }
+  },
+  {
+   "h": "Changing your mind",
+   "b": "You can withdraw until {withdrawal_date} by written notice to {notice_email}. After that date, you can't.",
+   "s": "{num:withdrawal}",
+   "when": "withdrawal"
+  },
+  {
+   "h": "What the producer can do",
+   "b": "Edit, reorder, and combine what you say, including pairing answers with different questions, add dramatized or reenacted scenes, or leave you out entirely.",
+   "s": "{num:editing}"
+  },
+  {
+   "h": "AI and your likeness",
+   "b": "No AI-generated version of your voice or face, and no training AI on your footage, without your separate written consent. Routine editing and dubbing are allowed.",
+   "s": "{num:ai}"
+  },
+  {
+   "h": "What you give up",
+   "b": "Most lawsuits about the film, including defamation, privacy, emotional distress, and fraud claims, and any right to stop the film's release.",
+   "s": "{num:release}–{num:remedies}"
+  },
+  {
+   "h": "What you're paid",
+   "b": "A one-time fee of {fee}. Nothing more, however much the film earns.",
+   "s": "{num:payment}"
+  },
+  {
+   "h": "What you keep",
+   "b": "Ownership of photos and materials you lend. Nothing here stops you from telling your own story elsewhere after the film is released.",
+   "s": "{num:materials}, {num:confidentiality}"
+  }
+ ],
+ "missing": [
+  {
+   "t": "Whether you can appear anonymously, or have your face or voice disguised"
+  },
+  {
+   "t": "Any right to review cuts, give feedback, or approve the final film or trailers"
+  },
+  {
+   "t": "Mental-health support during filming or at the premiere"
+  },
+  {
+   "t": "Travel costs, lost wages, or payment for press and impact-campaign work"
+  },
+  {
+   "t": "A way to step back or withdraw before a set date",
+   "unless": "withdrawal"
+  }
+ ],
+ "participant": {
+  "name": "",
+  "minor": false,
+  "include": {},
+  "values": {}
+ },
+ "baseline": {
+  "version": "v1.1",
+  "texts": {
+   "preamble": "For [[good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged|consideration]], the undersigned (“I” or “Participant”) hereby grants to [Production Company], LLC, and its [[licensees, successors, and assigns|successors]] (collectively, “Producer”), the rights set forth below in connection with the documentary motion picture currently entitled “[Working Title]” (the “Picture”).",
+   "grant": "Producer may photograph, film, and record me, my voice, and my actions, and may use my name, image, voice, biographical information, and statements (collectively, my [[“Likeness”|likeness]]), and any recordings of me (the “Recordings”), in and in connection with the Picture and any versions, excerpts, sequels, series, and [[derivative works|derivative]] thereof, and in the [[advertising, publicity, and promotion|promo]] of any of the foregoing, in [[any and all media now known or hereafter devised|media]], [[throughout the universe|universe]], [[in perpetuity|perpetuity]].",
+   "ownership": "I acknowledge that Producer is the [[sole and exclusive owner|owner]] of all rights, including copyright, in and to the Picture and the Recordings, and that I have no ownership interest in either.",
+   "editing": "Producer may [[edit, modify, add to, and/or delete|edit]] material; [[juxtapose any part of the Picture with any other material|juxtapose]]; [[change the sequence of events or of any questions posed and/or answers given|sequence]]; [[fictionalize persons or events|fictionalize]], including through dramatizations and reenactments; and make any other changes Producer deems appropriate. Producer has [[no obligation to use|noobligation]] the Recordings or my Likeness in the Picture or otherwise.",
+   "ai": "Notwithstanding {ref:editing}, Producer shall not create or use a [[digital replica|replica]] of my voice or likeness (a computer-generated simulation that an ordinary viewer could not readily distinguish from my real voice or likeness), or [[digitally alter my image or voice so that I appear to say or do anything I did not actually say or do|alter]], without my [[separate written consent|aiconsent]], which shall include a reasonably specific description of the intended use and shall apply only to the Picture. Producer shall not use the Recordings or my Likeness to [[train or fine-tune any artificial intelligence model|training]] without my separate written consent. Consent is not required for [[customary post-production changes|postprod]], including editing, color correction, audio cleanup, and adjustments to timing, pitch, clarity, or continuity; changes required for broadcast standards, ratings, or the licensing of the Picture in a particular market; subtitles, dubbing, and [[the adjustment of lip or facial movement to match a foreign-language version|lipsync]]; or accessibility features such as audio description.",
+   "nature": "I understand that the Picture may be documentary, journalistic, satirical, or entertainment in nature, and that it may portray me in a manner I do not like or agree with. I am [[not relying on any promise or statement|noreliance]] by Producer or its representatives regarding the content, nature, tone, or subject matter of the Picture, or how I will be portrayed, except as expressly set forth in this Release.",
+   "release": "I hereby [[release, discharge, and agree not to sue|release]] Producer and its distributors, licensees, and assigns, and their respective officers, employees, and agents (the “Released Parties”), from any and all claims, demands, and liabilities, [[whether known or unknown|unknown]], arising out of or in connection with the exercise of the rights granted in this Release, including, without limitation, claims for [[defamation|defamation]], [[invasion of privacy, false light, or violation of the right of publicity|privacy]], [[intentional or negligent infliction of emotional distress|iied]], breach of contract, and [[fraud|fraud]].",
+   "remedies": "In the event of any breach of this Release by Producer, my [[sole remedy shall be an action at law for money damages|moneyonly]], if any. In no event shall I be entitled to [[enjoin, restrain, or otherwise interfere with|enjoin]] the production, distribution, exhibition, advertising, or other exploitation of the Picture.",
+   "withdrawal": "[[Notwithstanding|notwithstanding]] {ref:grant}, {ref:remedies}, and {ref:materials}, I may [[revoke this Release by written notice|revoke]] [[received by Producer on or before|received]] {withdrawal_date} (the “Withdrawal Deadline”), sent by email to {notice_email}. If I timely revoke this Release, Producer shall not include my Likeness, the Recordings, or the Materials in the Picture, or in any advertising or promotion of the Picture first released after Producer receives my notice, and Producer shall, at my written request, [[delete the Recordings in its possession|delete]], except as required by law. Revocation shall not require me to [[return any payment already made to me|keeppay]] under {ref:payment}, and Producer shall owe me no further payment. After the Withdrawal Deadline, this Release shall be [[irrevocable in accordance with its terms|irrevocable]].",
+   "payment": "[[In full consideration|fullconsideration]] of the rights granted in this Release, Producer shall pay me the sum of {fee}. No further payment shall be owed to me for any use of the rights granted in this Release.",
+   "materials": "If I provide Producer with any photographs, home videos, documents, artwork, or other materials (the “Materials”), I grant Producer a [[non-exclusive, irrevocable license|license]] to use the Materials on the same terms as the Recordings, and I [[represent that I own or control|ownmaterials]] all rights in the Materials.",
+   "assignment": "Producer may [[assign or license this Release|assign]], in whole or in part, to any person or entity. This Release shall be [[binding upon my heirs, executors, and personal representatives|heirs]].",
+   "reps": "I [[represent and warrant|warrant]] that I am at least eighteen (18) years of age (or that my parent or legal guardian has signed below), that I am free to enter into this Release, that I am not a member of any union or guild whose agreements would govern my appearance, and that nothing I say or provide will violate the rights of any third party. I agree to [[indemnify and hold harmless|indemnify]] the Released Parties from any claims arising from a breach of these representations.",
+   "payola": "I have not paid or received, and will not pay or accept, any money or other [[valuable consideration for including any product, service, or matter|payola]] in the Picture, except as disclosed to Producer in writing.",
+   "confidentiality": "Until the initial public release of the Picture, I will not disclose to any third party [[confidential information|confidential]] regarding the Picture’s content or production, except to my attorneys, advisors, and immediate family.",
+   "entire": "This Release constitutes the [[entire agreement|entire]] between me and Producer regarding its subject matter and supersedes all prior understandings, written or oral. It may be modified only in a writing signed by both parties. This Release shall be governed by the laws of the State of New York, and any dispute shall be resolved [[exclusively in the state or federal courts located in New York County|venue]].",
+   "explanatory": "The plain-language explanations accompanying this Release (the “Explanatory Notes”) are provided for my convenience only. They [[are not part of this Release|notpart]], do not modify or interpret any of its terms, and create no rights or obligations. If any Explanatory Note differs from the text of this Release, [[the text of this Release controls|controls]]. I have had the opportunity to review this Release and the Explanatory Notes with an attorney of my choosing.",
+   "signatures": "I have read this Release and the Explanatory Notes (version {notes_version}) and understand its terms. I sign it voluntarily.\n\nParticipant signature: ____________________   Date: __________\nPrinted name: {participant_name}",
+   "guardian": "[[I am the parent or legal guardian|minor]] of the Participant. I consent to and join in this Release on the Participant’s behalf and agree to be bound by its terms.\n\nParent/guardian signature: ____________________   Date: __________\nPrinted name and relationship: ____________________"
+  }
+ }
+}
