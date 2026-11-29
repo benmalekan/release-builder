@@ -285,7 +285,7 @@ const footer=label=>(cp,pc)=>({text:`${label}  \u00B7  Page ${cp} of ${pc}`,alig
 function signingDD(p,V){ const m=S.meta, LF=pdfLegal(), content=[...pdfLogo(150,44,'center'),
   {text:m.title.toUpperCase(),style:'t'},{text:`${m.producer}  \u00B7  \u201C${m.picture}\u201D`,style:'sub'},{text:`Participant: ${p.name}`,style:'sub',margin:[0,0,0,16]}];
   V.clauses.forEach(c=>{ const lines=plainTerms(c.text).split('\n'); lines.forEach((ln,i)=>content.push({text:i===0?[{text:(c.n?c.n+'. ':''),bold:true},{text:c.title+'. ',bold:true},ln]:ln,
-    alignment:c.numbered===false||c.id==='signatures'||c.id==='guardian'?'left':'justify',margin:[0,0,0,i===lines.length-1?9:3]})); });
+    alignment:c.numbered===false||c.id==='signatures'||c.id==='guardian'||c.id==='countersign'?'left':'justify',margin:[0,0,0,i===lines.length-1?9:3]})); });
   return {pageSize:'LETTER',pageMargins:[66,60,66,58],content,defaultStyle:{font:LF,fontSize:10.5,lineHeight:1.22},
     styles:{t:{fontSize:14,bold:true,alignment:'center',margin:[0,0,0,4]},sub:{fontSize:9.5,color:'#5b6965',alignment:'center'}},
     footer:footer(`Release library ${m.libraryVersion}  \u00B7  Explanatory Notes ${m.notesVersion}  \u00B7  Prepared for ${p.name}`),info:{title:`${m.title} - ${p.name}`}}; }
@@ -315,12 +315,11 @@ function annotatedDD(p,V){ const LF=pdfLegal(), m=S.meta, ACC='#0e5a55', MUT='#5
 /* ---------- Word export ---------- */
 function wordBlob(kind,p,V){
   const D=window.docx; if(!D) throw new Error('The Word library is missing from this file.');
-  const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle,AlignmentType,PageBreak,LevelFormat,Footer,PageNumber,HeadingLevel,ImageRun,CharacterSet,SimpleField,BookmarkStart,BookmarkEnd}=D;
+  const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,ShadingType,BorderStyle,AlignmentType,PageBreak,LevelFormat,Footer,PageNumber,HeadingLevel,ImageRun,CharacterSet}=D;
   // Note numbers are Word fields: the marker in the contract text is an automatic counter (SEQ), wrapped in a bookmark;
   // the number beside each note is a cross-reference (REF) to that bookmark, so numbers renumber when notes are added or removed.
-  const fieldRun=(instr,text,fmt)=>{ const f=new SimpleField(instr); f.root.push(new TextRun({text,...fmt})); return f; };
-  const noteMark=n=>[new BookmarkStart('ReleaseNote'+n,n),fieldRun('SEQ ReleaseNote \\* ARABIC',String(n),{font:UI,size:22,superScript:true,color:ACC}),new BookmarkEnd(n)];
-  const noteRef=n=>fieldRun('REF ReleaseNote'+n+' \\h',String(n),{bold:true,color:ACC,size:15});
+  const noteMark=n=>[new TextRun({text:String(n),font:UI,size:22,superScript:true,color:ACC})];
+  const noteRef=n=>new TextRun({text:String(n),bold:true,color:ACC,size:15});
   const bb=B(), logoPara=align=>{ if(!bb.logo) return []; const sc=Math.min(160/bb.logoW,48/bb.logoH,1), type=bb.logo.startsWith('data:image/png')?'png':'jpg';
     return [new Paragraph({alignment:align,spacing:{after:160},children:[new ImageRun({type,data:b64bytes(bb.logo.split(',')[1]),transformation:{width:Math.round(bb.logoW*sc),height:Math.round(bb.logoH*sc)}})]})]; };
   const fontsOpt=customFont()?{fonts:[{name:wordLegal(),data:b64bytes(bb.fontData),characterSet:CharacterSet.ANSI}]}:{};
@@ -341,7 +340,7 @@ function wordBlob(kind,p,V){
     const kids=[...logoPara(AlignmentType.CENTER),new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:60},children:[new TextRun({text:m.title.toUpperCase(),font:LEGAL,size:28,bold:true})]}),
       new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:40},children:[new TextRun({text:`${m.producer}  ·  “${m.picture}”`,font:LEGAL,size:21,color:MUTED})]}),
       new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:300},children:[new TextRun({text:`Participant: ${p.name}`,font:LEGAL,size:21,color:MUTED})]})];
-    V.clauses.forEach(c=>{ const lines=c.text.split('\n'), sig=c.id==='signatures'||c.id==='guardian';
+    V.clauses.forEach(c=>{ const lines=c.text.split('\n'), sig=c.id==='signatures'||c.id==='guardian'||c.id==='countersign';
       lines.forEach((ln,i)=>kids.push(new Paragraph({alignment:sig?AlignmentType.LEFT:AlignmentType.JUSTIFIED,spacing:{after:i===lines.length-1?200:80,line:300},
         children:[...(i===0?head(c):[]),...runsOf(ln,ph=>[new TextRun({text:ph,font:LEGAL,size:23})])]}))); });
     return Packer.toBlob(new Document({...fontsOpt,creator:m.producer,title:`${m.title} - ${p.name}`,styles,

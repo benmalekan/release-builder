@@ -3,8 +3,8 @@
   "title": "Documentary Appearance Release",
   "picture": "[Working Title]",
   "producer": "[Production Company], LLC",
-  "libraryVersion": "v1.3",
-  "notesVersion": "v1.3",
+  "libraryVersion": "v1.4",
+  "notesVersion": "v1.4",
   "welcome": "",
   "brand": {
    "logo": "",
@@ -224,8 +224,8 @@
    "kind": "standard",
    "numbered": true,
    "title": "Entire Agreement; Governing Law",
-   "text": "This Release constitutes the [[entire agreement|entire]] between me and Producer regarding its subject matter and supersedes all prior understandings, written or oral. It may be modified only in a writing signed by both parties. This Release shall be governed by the laws of the State of New York, and any dispute shall be resolved [[exclusively in the state or federal courts located in New York County|venue]].",
-   "plain": "This document is the whole deal. Earlier conversations or emails don't count unless they're written into it, and any change needs both signatures. Disputes are decided under New York law, in New York City courts."
+   "text": "This Release constitutes the [[entire agreement|entire]] between me and Producer regarding its subject matter and supersedes all prior understandings, written or oral. It may be modified only in a writing signed by both parties. This Release shall be governed by the laws of the State of New York, and any dispute shall be resolved [[exclusively in the state or federal courts located in the State of New York|venue]].",
+   "plain": "This document is the whole deal. Earlier conversations or emails don't count unless they're written into it, and any change needs both signatures. Disputes are decided under New York law, in New York State courts."
   },
   {
    "id": "explanatory",
@@ -251,6 +251,14 @@
    "title": "Parent or Guardian Consent",
    "text": "[[I am the parent or legal guardian|minor]] of the Participant. I consent to and join in this Release on the Participant’s behalf and agree to be bound by its terms.\n\nParent/guardian signature: ____________________   Date: __________\nPrinted name and relationship: ____________________",
    "plain": "Because the participant is under 18, a parent or guardian signs too, agreeing to the same terms on the participant's behalf."
+  },
+  {
+   "id": "countersign",
+   "kind": "standard",
+   "numbered": false,
+   "title": "Producer Signature",
+   "text": "Agreed and accepted by Producer:\n\n[Production Company], LLC\nBy: ____________________   Date: __________\nName and title: ____________________",
+   "plain": "Someone with authority signs for the producer. That makes the producer's promises in this release binding on it too."
   }
  ],
  "notes": {
@@ -296,7 +304,7 @@
   "payola": "Federal law requires broadcasters to disclose paid mentions. If anyone gives you money or gifts to mention a product, business, or cause, the producer needs to know.",
   "confidential": "Like a short non-disclosure agreement. It ends when the film is publicly released, and it still lets you talk to your lawyer, advisors, and close family.",
   "entire": "Promises made in conversations, texts, or emails before signing don't count unless they're written into this document.",
-  "venue": "Any lawsuit about this release has to be filed in New York City, which may mean traveling there or hiring a New York lawyer.",
+  "venue": "Any lawsuit about this release has to be filed in a court in New York State, which may mean traveling to New York or hiring a New York lawyer.",
   "notpart": "This clause makes sure the notes help you understand the release without changing it. It is included so that both you and the producer can rely on the text alone.",
   "controls": "If something in a note seems different from the contract wording, the contract wording is what counts. Ask the producer or your lawyer about any difference before signing.",
   "minor": "Contracts signed for children are treated differently in different states. Some let a minor cancel the contract later, and some require court approval. Producers should check with counsel. Where possible, both parents or guardians should sign.",
@@ -440,7 +448,7 @@
   "values": {}
  },
  "baseline": {
-  "version": "v1.3",
+  "version": "v1.4",
   "texts": {
    "preamble": "For [[good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged|consideration]], the undersigned (“I” or “Participant”) hereby grants to [Production Company], LLC, and its [[licensees, successors, and assigns|successors]] (collectively, “Producer”), the rights set forth below in connection with the documentary motion picture currently entitled “[Working Title]” (the “Picture”).",
    "grant": "Producer may photograph, film, and record me, my voice, and my actions, and may use my name, image, voice, biographical information, and statements (collectively, my [[“Likeness”|likeness]]), and any recordings of me (the “Recordings”), in and in connection with the Picture and any versions, excerpts, sequels, series, and [[derivative works|derivative]] thereof, and in the [[advertising, publicity, and promotion|promo]] of any of the foregoing, in [[any and all media now known or hereafter devised|media]], [[throughout the universe|universe]], [[in perpetuity|perpetuity]].",
@@ -462,10 +470,11 @@
    "reps": "I [[represent and warrant|warrant]] that I am at least eighteen (18) years of age (or that my parent or legal guardian has signed below), that I am free to enter into this Release, that I am not a member of any union or guild whose agreements would govern my appearance, and that nothing I say or provide will violate the rights of any third party. I agree to [[indemnify and hold harmless|indemnify]] the Released Parties from any claims arising from a breach of these representations.",
    "payola": "I have not paid or received, and will not pay or accept, any money or other [[valuable consideration for including any product, service, or matter|payola]] in the Picture, except as disclosed to Producer in writing.",
    "confidentiality": "Until the initial public release of the Picture, I will not disclose to any third party [[confidential information|confidential]] regarding the Picture’s content or production, except to my attorneys, advisors, and immediate family.",
-   "entire": "This Release constitutes the [[entire agreement|entire]] between me and Producer regarding its subject matter and supersedes all prior understandings, written or oral. It may be modified only in a writing signed by both parties. This Release shall be governed by the laws of the State of New York, and any dispute shall be resolved [[exclusively in the state or federal courts located in New York County|venue]].",
+   "entire": "This Release constitutes the [[entire agreement|entire]] between me and Producer regarding its subject matter and supersedes all prior understandings, written or oral. It may be modified only in a writing signed by both parties. This Release shall be governed by the laws of the State of New York, and any dispute shall be resolved [[exclusively in the state or federal courts located in the State of New York|venue]].",
    "explanatory": "The plain-language explanations accompanying this Release (the “Explanatory Notes”) are provided for my convenience only. They [[are not part of this Release|notpart]], do not modify or interpret any of its terms, and create no rights or obligations. If any Explanatory Note differs from the text of this Release, [[the text of this Release controls|controls]]. I have had the opportunity to review this Release and the Explanatory Notes with an attorney of my choosing.",
    "signatures": "I have read this Release and the Explanatory Notes (version {notes_version}) and understand its terms. I sign it voluntarily.\n\nParticipant signature: ____________________   Date: __________\nPrinted name: {participant_name}",
-   "guardian": "[[I am the parent or legal guardian|minor]] of the Participant. I consent to and join in this Release on the Participant’s behalf and agree to be bound by its terms.\n\nParent/guardian signature: ____________________   Date: __________\nPrinted name and relationship: ____________________"
+   "guardian": "[[I am the parent or legal guardian|minor]] of the Participant. I consent to and join in this Release on the Participant’s behalf and agree to be bound by its terms.\n\nParent/guardian signature: ____________________   Date: __________\nPrinted name and relationship: ____________________",
+   "countersign": "Agreed and accepted by Producer:\n\n[Production Company], LLC\nBy: ____________________   Date: __________\nName and title: ____________________"
   }
  }
 }
